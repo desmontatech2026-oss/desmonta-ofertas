@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Desmonta Ofertas</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="🔥 Mais de __TOTAL__ ofertas no ar agora: Shopee, Mercado Livre e Amazon. A gente desmonta o preço antes de você comprar.">
+<meta name="description" content="🔥 Mais de __TOTAL__ ofertas no ar agora: Shopee, Mercado Livre, Amazon, Magalu e AliExpress. A gente desmonta o preço antes de você comprar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,700..900&family=IBM+Plex+Mono:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
@@ -112,6 +112,8 @@ h1{font-family:var(--f-display);font-weight:900;font-stretch:112%;font-size:clam
 .u small{font:700 10.5px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;opacity:.75}
 .u.s b{color:var(--bf-red)}
 .bf-note{margin:0;font-weight:700;font-size:15px}
+.bf-next{margin:-4px 0 0;font:700 12px var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--bf-red)}
+.bf[hidden]{display:none}
 
 /* Busca */
 .find{display:grid;gap:10px;padding-block:20px 0}
@@ -261,7 +263,7 @@ footer b{color:var(--ink)}
 .tip-k{font:700 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
 
 /* Cupons */
-.cups{display:grid;gap:10px;grid-auto-flow:column;grid-auto-columns:minmax(250px,78%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
+.cups{display:grid;gap:10px;align-items:stretch;grid-auto-flow:column;grid-auto-columns:minmax(250px,78%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
 .cups .cup{scroll-snap-align:start}
 @media(min-width:760px){.cups{grid-auto-columns:minmax(260px,31%)}}
 #cupons{grid-template-columns:minmax(0,1fr)}
@@ -272,7 +274,20 @@ footer b{color:var(--ink)}
 @media(min-width:760px){.rel{grid-auto-columns:minmax(190px,23%)}}
 .cup-min{margin:0;font:600 12.5px var(--f-mono);color:var(--ink)}
 .cup-hot{font:700 10.5px var(--f-mono);color:var(--red);text-transform:uppercase;letter-spacing:.04em}
-.cup{background:var(--surface);border:1.5px dashed var(--green);border-radius:var(--r);padding:14px;display:grid;gap:9px;align-content:start}
+.cup{background:var(--surface);border:1.5px dashed var(--green);border-radius:var(--r);padding:14px;display:grid;gap:8px;align-content:start}
+.cup-min,.cup-rule{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+.cup-min{-webkit-line-clamp:1}
+.cup-rule{-webkit-line-clamp:2}
+.cup-codes:empty{display:none}
+.cup-more{font:600 12px var(--f-mono);color:var(--muted)}
+.cup > a.btn{width:100%;margin-top:auto}
+.cup{display:flex;flex-direction:column}
+.cup-codes{margin-top:auto}
+.cup-codes + a.btn{margin-top:0}
+button.code{background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+button.code:active{transform:scale(.97)}
+.cup .cup-off{font-size:clamp(20px,6.6vw,26px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cup .code{font-size:13px;padding:5px 8px;letter-spacing:.03em}
 .cup-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .cup-store{font:700 10.5px var(--f-mono);letter-spacing:.05em;text-transform:uppercase;padding:3px 7px;border-radius:6px;background:var(--surface-2);color:var(--muted)}
 .cup-seen{font:600 11px var(--f-mono);color:var(--muted)}
@@ -329,16 +344,17 @@ footer b{color:var(--ink)}
   <section class="hero">
     <p class="livebar"><span class="onair"><span class="rdot" aria-hidden="true"></span>Ao vivo</span><span class="next"><span id="nextLbl" class="shine">Atualizando ofertas em</span> <b id="nextT" class="shine">1:00</b></span></p>
     <h1 aria-label="A gente desmonta o preço antes de você comprar."><span aria-hidden="true">A gente <span class="dm"><span class="lt" style="--s:-.15em;--x:-.04em;--y:-.2em;--r:-12deg;--x2:.03em;--y2:.17em;--r2:10deg;--d:0s"><span class="t">d</span><span class="b">d</span></span><span class="lt" style="--s:-.1em;--x:.03em;--y:-.24em;--r:9deg;--x2:-.02em;--y2:.13em;--r2:-8deg;--d:.06s"><span class="t">e</span><span class="b">e</span></span><span class="lt" style="--s:-.06em;--x:-.03em;--y:-.15em;--r:-6deg;--x2:.04em;--y2:.21em;--r2:12deg;--d:.12s"><span class="t">s</span><span class="b">s</span></span><span class="lt" style="--s:-.02em;--x:.02em;--y:-.21em;--r:5deg;--x2:-.03em;--y2:.15em;--r2:-9deg;--d:.18s"><span class="t">m</span><span class="b">m</span></span><span class="lt" style="--s:.02em;--x:-.02em;--y:-.17em;--r:-10deg;--x2:.02em;--y2:.19em;--r2:7deg;--d:.24s"><span class="t">o</span><span class="b">o</span></span><span class="lt" style="--s:.06em;--x:.04em;--y:-.22em;--r:8deg;--x2:-.04em;--y2:.14em;--r2:-6deg;--d:.3s"><span class="t">n</span><span class="b">n</span></span><span class="lt" style="--s:.1em;--x:-.03em;--y:-.16em;--r:-7deg;--x2:.03em;--y2:.2em;--r2:11deg;--d:.36s"><span class="t">t</span><span class="b">t</span></span><span class="lt" style="--s:.15em;--x:.03em;--y:-.23em;--r:11deg;--x2:-.02em;--y2:.16em;--r2:-10deg;--d:.42s"><span class="t">a</span><span class="b">a</span></span></span> o preço antes de você comprar.</span></h1>
-    <p class="lede">Mais de <span class="nTot">2.000</span> ofertas da Shopee, do Mercado Livre e da Amazon, selecionadas a dedo: preço, loja, frete e parcelamento conferidos. Se não valesse o seu dinheiro, nem aparecia aqui.</p>
-    <div class="bf" role="timer" aria-label="Contagem para a Black Friday">
-      <div class="bf-top"><p class="bf-title"><span class="k">BLACK</span> <span class="r">FRIDAY</span></p><span class="bf-date">27 de novembro</span></div>
+    <p class="lede">Mais de <span class="nTot">2.000</span> ofertas da Shopee, do Mercado Livre, da Amazon, do Magalu e do AliExpress, selecionadas a dedo: preço, loja, frete e parcelamento conferidos. Se não valesse o seu dinheiro, nem aparecia aqui.</p>
+    <div class="bf" role="timer" aria-label="Contagem para a próxima data de ofertas" id="bfBox">
+      <div class="bf-top"><p class="bf-title" id="bfTitle"><span class="k">CYBER</span> <span class="r">MONDAY</span></p><span class="bf-date" id="bfDate">30 de novembro</span></div>
       <div class="clock" id="clock">
         <div class="u"><b id="cdD">15</b><small>dias</small></div>
         <div class="u"><b id="cdH">01</b><small>horas</small></div>
         <div class="u"><b id="cdM">50</b><small>min</small></div>
         <div class="u s"><b id="cdS">00</b><small>seg</small></div>
       </div>
-      <p class="bf-note" id="bfNote">Tá chegando a hora! Os melhores produtos com os menores preços vão estar aqui.</p>
+      <p class="bf-note" id="bfNote">Tá rolando! As ofertas mais quentes estão aqui embaixo.</p>
+      <p class="bf-next" id="bfNext" hidden></p>
     </div>
   </section>
 
@@ -513,8 +529,8 @@ footer b{color:var(--ink)}
   <section class="sec" id="ajuda" aria-labelledby="h-ajuda">
     <div class="sec-head"><h2 id="h-ajuda">Dúvidas frequentes</h2></div>
     <div class="faq">
-      <details><summary>Como funciona o Desmonta Ofertas?</summary><p>A gente garimpa as ofertas da Shopee, do Mercado Livre e da Amazon e confere preço, loja e frete. Você clica, compra direto na loja e tem a mesma garantia de sempre.</p></details>
-      <details><summary>Comprar por aqui é seguro?</summary><p>É. O pagamento acontece dentro da própria loja (Shopee, Mercado Livre ou Amazon). A gente nunca pede seus dados de pagamento.</p></details>
+      <details><summary>Como funciona o Desmonta Ofertas?</summary><p>A gente garimpa as ofertas da Shopee, do Mercado Livre, da Amazon, do Magalu e do AliExpress e confere preço, loja e frete. Você clica, compra direto na loja e tem a mesma garantia de sempre.</p></details>
+      <details><summary>Comprar por aqui é seguro?</summary><p>É. O pagamento acontece dentro da própria loja (Shopee, Mercado Livre, Amazon, Magalu ou AliExpress). A gente nunca pede seus dados de pagamento.</p></details>
       <details><summary>O preço que aparece é o final?</summary><p>Oferta boa muda rápido. Se gostou, coloca no carrinho: assim você acompanha o preço e não perde a oferta.</p></details>
       <details><summary>Por que vocês não cobram nada?</summary><p>Alguns links são de afiliado. Você paga o mesmo preço, e a loja manda uma comissão pequena pra gente. É isso que mantém o site no ar.</p></details>
       <details><summary>Não achei o que eu queria. E agora?</summary><p>Busca no topo: são mais de <span class="nTot">2.000</span> ofertas. Se ainda não tiver, cria um alerta ou manda no "Conta pra gente" que a gente garimpa e coloca aqui.</p></details>
@@ -600,13 +616,13 @@ const ICON_GPU = '<svg class="ico" width="48" height="48" viewBox="0 0 32 32" fi
 const ICON_PSU = '<svg class="ico" width="48" height="48" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="6" width="24" height="20" rx="2"/><circle cx="14" cy="16" r="6"/><path d="M14 10v12M8 16h12M24 10v3"/></svg>';
 const SHARE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12M7 8l5-5 5 5"/></svg>';
 const CHECK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
-const STORE = {sp:"Shopee", ml:"Mercado Livre", az:"Amazon"};
+const STORE = {sp:"Shopee", ml:"Mercado Livre", az:"Amazon", mg:"Magalu", ae:"AliExpress"};
 const FLAGS = {F:"Frete grátis", L:"Full", M:"Mais vendido", D:"Oferta do dia", R:"Relâmpago", S:"Sem juros", P:"Vocês pediram"};
 const HELP = {btu:"Quantos BTU eu preciso?", pb:"Quantas cargas faz?", pc:"Minha fonte aguenta?", cabe:"Cabe na minha casa?", tv:"Que tamanho eu preciso?", cap:"Qual capacidade pra minha casa?", vista:"Parcelar ou pagar no Pix?"};
 const TABS = {
   alta: {t:"Em alta", s:"Os mais vendidos e as ofertas do dia agora, com os maiores descontos primeiro."},
   recentes: {t:"Recentes", s:"As ofertas mais novas primeiro."},
-  cair: {t:"Preço prestes a cair", s:"Ainda sem desconto forte. Na Black Friday esses costumam baixar: cria o alerta que a gente avisa."}
+  cair: {t:"Preço prestes a cair", s:"Ainda sem desconto forte. Nas datas de promoção (tipo o 12.12) esses costumam baixar: cria o alerta que a gente avisa."}
 };
 const RULES = [
   ["Preço conferido", "Comparo com outras lojas e com o menor preço recente. Desconto inflado fica de fora."],
@@ -624,7 +640,9 @@ const TREND = [
   ["t:games", "🎮 GTA 6 e games", it => it.c === "games" || (GAME.test(it.t) && ["informatica","audio","tv","celulares"].includes(it.c))],
   ["t:presente", "🎁 Presente até R$ 100", it => it.p > 0 && it.p <= 100 && ["brinquedos","beleza","moda","audio","celulares","games","esporte"].includes(it.c2 || it.c)],
   ["t:bf", "🔥 Imperdíveis", it => strength(it)[0] === 4],
-  ["t:amazon", "🏆 Top Amazon", it => it.s === "az"]
+  ["t:amazon", "🏆 Top Amazon", it => it.s === "az"],
+  ["t:magalu", "🔵 Magalu", it => it.s === "mg"],
+  ["t:ali", "🌏 AliExpress", it => it.s === "ae"]
 ];
 const TREND_FN = Object.fromEntries(TREND.map(t => [t[0], t[2]]));
 function strength(it) {
@@ -697,6 +715,7 @@ function card(it) {
 }
 
 function photo(it) {
+  if (it.sp == null && it.im) return `<img class="img" src="${esc(it.im)}" alt="${esc(it.t)}" loading="lazy" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:contain;background:#fff">`;
   if (it.sp == null) return ICON_BOX;
   const col = it.ix % 12, row = Math.floor(it.ix / 12);
   return `<span class="img" role="img" aria-label="${esc(it.t)}" style="background-image:url(img/${it.sp}.webp);background-position:${(col / 11 * 100).toFixed(3)}% ${(row / 4 * 100).toFixed(3)}%"></span>`;
@@ -748,12 +767,12 @@ function renderCupons() {
   $("cupList").innerHTML = list.length
     ? `<div class="cups">${list.map((c, i) => `<article class="cup">
         <div class="cup-top"><span class="cup-store">${STORE[c.s]}</span><span class="cup-seen">visto ${esc(c.visto)}</span></div>
-        <div class="cup-off">${esc(c.off)}</div>
+        <div class="cup-off">${esc(c.off.replace("CUPOM EXTRA", "CUPOM+").replace(" DE CASHBACK", " DE VOLTA"))}</div>
         ${c.nome ? `<p class="cup-min">${esc(c.nome)}</p>` : ""}
         <p class="cup-rule">${esc(c.regra)}</p>
         ${c.esgotando ? `<span class="cup-hot">🔥 Está esgotando</span>` : ""}
-        <div class="cup-codes">${c.codes.length ? c.codes.map((k, j) => `<span class="code" id="cp${i}_${j}">${esc(k)}</span><button class="btn ghost sm" type="button" data-copy="cp${i}_${j}">Copiar</button>`).join("") : ""}</div>
-        <a class="btn sm" href="${esc(c.u)}" target="_blank" rel="noopener sponsored">${c.s === "sp" ? "Pegar cupom na Shopee" : c.s === "az" ? "Ver ofertas na Amazon" : "Pegar cupom no Mercado Livre"}</a>
+        <div class="cup-codes">${c.codes.slice(0, 2).map((k, j) => `<button class="code" type="button" data-copy="cp${i}_${j}" title="Toca pra copiar"><span id="cp${i}_${j}">${esc(k)}</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>`).join("")}${c.codes.length > 2 ? `<span class="cup-more">+${c.codes.length - 2} códigos na loja</span>` : ""}</div>
+        <a class="btn sm" href="${esc(c.u)}" target="_blank" rel="noopener sponsored">${c.s === "sp" ? "Pegar cupom na Shopee" : c.s === "az" ? "Ver ofertas na Amazon" : c.s === "mg" ? "Ver produtos no Magalu" : c.s === "ae" ? "Ver ofertas no AliExpress" : "Pegar no Mercado Livre"}</a>
       </article>`).join("")}</div><p class="tip">Cupom tem limite de uso e pode esgotar a qualquer hora. O desconto aparece no carrinho, antes de pagar.</p>`
     : `<p class="empty"><b>Nenhum cupom ativo agora.</b><span>Cupom novo entra aqui assim que aparece. Entra no canal do WhatsApp pra receber na hora.</span></p>`;
 }
@@ -813,15 +832,42 @@ function updText() {
   else { const d = new Date(DATA.updated); t = `atualizado em ${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}`; }
   $("upd").textContent = t;
 }
+/* Datas de ofertas: no dia, o relógio fica zerado ("tá rolando"); depois conta pra próxima */
+const EVENTOS = [
+  {k:"BLACK", r:"FRIDAY", d:"2026-11-27", ate:"2026-11-28", dt:"27 de novembro", nome:"Black Friday"},
+  {k:"CYBER", r:"MONDAY", d:"2026-11-30", ate:"2026-12-01", dt:"30 de novembro", nome:"Cyber Monday"},
+  {k:"DIA", r:"12.12", d:"2026-12-12", ate:"2026-12-13", dt:"12 de dezembro", nome:"12.12", pre:"Data dupla é dia de cupom grande na Shopee, no Mercado Livre e no AliExpress. Cria um alerta que a gente avisa quando baixar."},
+  {k:"OFERTAS DE", r:"NATAL", d:"2026-12-25", ate:"2026-12-26", dt:"25 de dezembro", nome:"Natal", pre:"Compra o presente cedo: perto do Natal o frete atrasa e o preço sobe."},
+  {k:"DIA DO", r:"CONSUMIDOR", d:"2027-03-15", ate:"2027-03-16", dt:"15 de março", nome:"Dia do Consumidor", pre:"A maior data de ofertas do primeiro semestre."}
+];
+const T0 = s => new Date(s + "T00:00:00-03:00").getTime();
+function eventoAtual() {
+  const now = Date.now();
+  for (const e of EVENTOS) if (now < T0(e.ate)) return e;
+  return null;
+}
 function tick() {
-  const left = new Date(DATA.bf).getTime() - Date.now();
+  const e = eventoAtual(), box = $("bfBox");
+  if (!e) { box.hidden = true; return; }
+  if ($("bfTitle").dataset.ev !== e.d) {
+    $("bfTitle").dataset.ev = e.d;
+    $("bfTitle").innerHTML = `<span class="k">${e.k}</span> <span class="r">${e.r}</span>`;
+    $("bfDate").textContent = e.dt;
+    box.setAttribute("aria-label", "Contagem para " + e.nome);
+  }
+  const left = T0(e.d) - Date.now();
   if (left <= 0) {
     ["cdD","cdH","cdM","cdS"].forEach(id => { $(id).textContent = "00"; });
-    $("bfNote").textContent = "Tá rolando! As ofertas mais quentes da Black Friday estão aqui embaixo.";
+    $("bfNote").textContent = `Tá rolando! As ofertas mais quentes do ${e.nome} estão aqui embaixo. Acaba hoje à meia-noite.`;
+    const nx = EVENTOS[EVENTOS.indexOf(e) + 1];
+    $("bfNext").hidden = !nx;
+    if (nx) $("bfNext").textContent = `Depois vem: ${nx.nome}, ${nx.dt}.`;
     return;
   }
+  $("bfNext").hidden = true;
+  $("bfNote").textContent = e.pre || "Tá chegando a hora! Os melhores produtos com os menores preços vão estar aqui.";
   const s = Math.floor(left / 1000);
-  $("cdD").textContent = Math.floor(s / 86400);
+  $("cdD").textContent = String(Math.floor(s / 86400)).padStart(2, "0");
   $("cdH").textContent = String(Math.floor(s % 86400 / 3600)).padStart(2, "0");
   $("cdM").textContent = String(Math.floor(s % 3600 / 60)).padStart(2, "0");
   $("cdS").textContent = String(s % 60).padStart(2, "0");
