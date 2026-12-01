@@ -88,6 +88,16 @@ Regra de ouro: o catálogo só cresce. O robô nunca tira oferta do site; só so
     - depois o texto de `story.txt`, revisado: nomes de produto curtos e naturais (3 a 6 palavras), sem link;
     - depois o texto de `canal.txt`, com os mesmos nomes.
 
+## Visual do site (pedido do Neto em 01/12/2026; manter assim)
+- Topo: só as abas "Em alta", "Recentes" e "Preço prestes a cair". Título "Desmontamos o preço antes de você comprar." com o efeito de partir no meio em verde.
+- Cronômetro sem texto embaixo; calendário de datas do ano todo (lista EVENTOS).
+- Cupons, relâmpago e "Vocês pediram" numa linha só com rolagem na horizontal. Chips de categoria e do Tira-dúvidas também rolam na horizontal.
+- Lista de ofertas: 2 linhas, depois a "Dica de grana" e o botão "Ver mais ofertas" (cada clique mostra mais 2 linhas). Nada de lista enorme.
+- Sem a barrinha "Imperdível/Muito boa/Boa" nos cards. Filtros pequenos "🚚 Frete grátis" e "🇧🇷 Envio do Brasil" no canto do título.
+- Tira-dúvidas: Ar-condicionado, Cabe na sua casa?, Capacidade certa e Tamanho da TV primeiro. "Dúvidas frequentes" fica embaixo do "Conta pra gente".
+- Lua amarela brilhando, sino amarelo balançando (leva pro alerta) e engrenagem do canal girando devagar.
+- Análise de visitas: o Neto quer só coisa gratuita (Microsoft Clarity). Falta ele criar o projeto e passar o código; não criar conta.
+
 ## Regras
 - Só links de afiliado nos produtos: meli.la, s.shopee.com.br, amazon.com.br/dp/...?tag=desmontatech-20, www.magazinevoce.com.br/magazinedesmontatech/... e s.click.aliexpress.com/e/....
 - Amazon: liberada pelo Neto. Sem preço no card até a conta ter acesso à API oficial; poucos produtos por rodada, só da lista de mais vendidos.
@@ -99,7 +109,7 @@ Regra de ouro: o catálogo só cresce. O robô nunca tira oferta do site; só so
 ## TAREFAS PEDIDAS PELO NETO EM 30/11/2026 (A, B e C FEITAS em 01/12/2026)
 Mexer só no `robo/template.txt` (e no robo.py se precisar), gerar o site e publicar como sempre (artifact + GitHub, incluindo `robo/template.txt` e este arquivo). Conferir no celular (390 px) e no computador que nada ficou com espaço em branco sobrando ou desalinhado.
 
-A) FEITO 01/12/2026. CONTAGEM DE ENTREGA DO NATAL (bloco logo abaixo do cronômetro, de 01/12 até 24/12). No template: bloco #xmasBox, aparece de 01/12 a 24/12 e some sozinho em 25/12. As linhas vêm de `natal` no ofertas.json (lista de {"s":"ml|sp|az|mg|ae","txt":"Peça até 18/12 (entrega prevista até 24/12)","intl":1 se envio internacional}); sem esse campo, cada loja mostra "Confira a data prevista no anúncio antes de comprar". Em cada rodada até 24/12: achar a data oficial de cada loja e gravar o campo `natal` no ofertas.json antes de rodar o robo.py.
+A) REMOVIDO pelo Neto em 01/12/2026 (não gostou; não recolocar). CONTAGEM DE ENTREGA DO NATAL (bloco logo abaixo do cronômetro, de 01/12 até 24/12). No template: bloco #xmasBox, aparece de 01/12 a 24/12 e some sozinho em 25/12. As linhas vêm de `natal` no ofertas.json (lista de {"s":"ml|sp|az|mg|ae","txt":"Peça até 18/12 (entrega prevista até 24/12)","intl":1 se envio internacional}); sem esse campo, cada loja mostra "Confira a data prevista no anúncio antes de comprar". Em cada rodada até 24/12: achar a data oficial de cada loja e gravar o campo `natal` no ofertas.json antes de rodar o robo.py.
    - Título: "🎄 Pra chegar antes do Natal". Uma linha por loja: Mercado Livre, Shopee, Amazon, Magalu e AliExpress.
    - Cada linha diz o ÚLTIMO DIA pra pedir com "entrega prevista até 24/12", com a data que a PRÓPRIA LOJA divulga (página oficial de Natal/prazos da loja ou o "chegará dia X" do anúncio). Nunca calcular por conta própria, nunca inventar prazo médio.
    - Escrita obrigatória: "Entrega prevista: dia 22/12" ou "Peça até 18/12 (entrega prevista até 24/12)". PROIBIDO "chega em X dias", "chega em uma semana", "chega antes do Natal com certeza". Sempre a palavra "prevista".
@@ -108,7 +118,7 @@ A) FEITO 01/12/2026. CONTAGEM DE ENTREGA DO NATAL (bloco logo abaixo do cronôme
    - Na faixa de baixo: "As datas são as previstas pela loja e podem mudar com o CEP. Confira no anúncio antes de pagar."
    - Atualizar essas datas em toda rodada até 24/12 e esconder o bloco a partir de 25/12.
 
-B) FEITO 01/12/2026. ABA "🎁 Presentes até R$ 50" e "🎁 Presentes até R$ 100" (filtros novos nas abas do topo; abas pres50/pres100 no template)
+B) REMOVIDO pelo Neto em 01/12/2026 (topo fica só com Em alta, Recentes e Preço prestes a cair; não divulgar mais "aba de presente" no post). ABA "🎁 Presentes até R$ 50" e "🎁 Presentes até R$ 100" (filtros novos nas abas do topo; abas pres50/pres100 no template)
    - Até R$ 50: preço de R$ 15 a R$ 50; até R$ 100: de R$ 50,01 a R$ 100. Só oferta com desconto, nota boa e que sirva de presente (beleza, kits, games acessórios, brinquedos, casa bonita, natal, moda, gadgets). Tirar coisa sem cara de presente (pilha, refil, ferramenta de limpeza, peça de carro, fralda, ração, mercado).
    - Amazon fica fora (não mostra preço). Ordem: mais vendidos e maior desconto primeiro.
    - Divulgar no post do canal da rodada: "🎁 Amigo secreto? Tem aba de presente até R$ 50 e até R$ 100 no site".

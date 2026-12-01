@@ -49,11 +49,18 @@ button{font-family:inherit}
 .brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);min-width:0}
 .gear{color:var(--green);flex:0 0 auto;animation:spin 9s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.brand-name{font-family:var(--f-display);font-weight:900;font-stretch:120%;font-size:clamp(15px,4.4vw,20px);letter-spacing:.02em;line-height:1;white-space:nowrap}
+.brand-name{font-family:var(--f-display);font-weight:900;font-stretch:120%;font-size:clamp(13px,3.9vw,20px);letter-spacing:.01em;line-height:1;white-space:nowrap}
 .brand-name b{color:var(--green);font-weight:900}
 .acts{display:flex;gap:8px;align-items:center;flex:0 0 auto}
 .icon-btn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;text-decoration:none;flex:0 0 auto}
 .icon-btn:hover{border-color:var(--muted)}
+.moon{color:#f4d27a;animation:moon 3.6s ease-in-out infinite}
+@keyframes moon{0%,100%{filter:drop-shadow(0 0 1px rgba(244,210,122,.35))}50%{filter:drop-shadow(0 0 6px rgba(244,210,122,.95))}}
+.bell{color:#f5c542;transform-origin:50% 8%;animation:bell 4s ease-in-out infinite}
+@keyframes bell{0%,62%,100%{transform:rotate(0)}66%{transform:rotate(16deg)}70%{transform:rotate(-14deg)}74%{transform:rotate(10deg)}78%{transform:rotate(-7deg)}82%{transform:rotate(3deg)}86%{transform:rotate(0)}}
+.fab svg{animation:fabspin 7s cubic-bezier(.45,0,.2,1) infinite}
+@keyframes fabspin{0%{transform:rotate(0)}45%,100%{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.moon,.bell,.fab svg{animation:none}}
 .tabs{display:flex;gap:6px;padding-block:0 10px;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font:600 14px var(--f-body);cursor:pointer}
@@ -114,6 +121,7 @@ h1{font-family:var(--f-display);font-weight:900;font-stretch:112%;font-size:clam
 .bf-note{margin:0;font-weight:700;font-size:15px}
 .bf-next{margin:-4px 0 0;font:700 12px var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--bf-red)}
 .bf[hidden]{display:none}
+.bf-note,.bf-next{display:none!important}
 /* Entrega de Natal */
 .xmas{border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:14px 16px;display:grid;gap:8px;margin-top:10px}
 .xmas[hidden]{display:none}
@@ -136,8 +144,7 @@ h1{font-family:var(--f-display);font-weight:900;font-stretch:112%;font-size:clam
 .search input{width:100%;height:52px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:500 16px var(--f-body);padding:0 46px}
 .search input::placeholder{color:var(--muted)}
 .clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;background:none;color:var(--muted);cursor:pointer;border-radius:10px}
-.chips{display:flex;gap:7px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
+.chips{display:flex;gap:7px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin;scroll-snap-type:x proximity}
 .chip{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 13px;font:600 13.5px var(--f-body);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .chip i{font:700 11px var(--f-mono);font-style:normal;color:var(--muted)}
 .chip[aria-pressed="true"]{background:var(--surface);color:var(--green);border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
@@ -202,8 +209,8 @@ h2{font-family:var(--f-display);font-weight:800;font-stretch:110%;font-size:clam
 .out{display:flex;flex-wrap:wrap;gap:8px}
 
 /* Ferramentas */
-.tool-tabs{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none}
-.tool-tabs::-webkit-scrollbar{display:none}
+.tool-tabs{display:flex;gap:7px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
+.chips .chip,.tool-tabs .chip{white-space:nowrap}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:14px}
 .panel > p{margin:0}
 .fields{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
@@ -314,7 +321,7 @@ button.code:active{transform:scale(.97)}
 .code{font:700 14.5px var(--f-mono);letter-spacing:.05em;border:1.5px dashed var(--ink);border-radius:8px;padding:6px 10px}
 
 /* Botão flutuante do canal */
-.fab{position:fixed;right:calc(8px + env(safe-area-inset-right,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:45;width:44px;height:44px;opacity:.92;border-radius:50%;border:0;background:var(--green);color:var(--green-ink);display:grid;place-items:center;cursor:pointer;animation:fabpulse 2.4s ease-out infinite}
+.fab{position:fixed;right:calc(8px + env(safe-area-inset-right,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:45;width:44px;height:44px;opacity:.92;border-radius:50%;border:0;background:var(--green);color:var(--green-ink);display:grid;place-items:center;cursor:pointer}
 @keyframes fabpulse{0%{box-shadow:0 0 0 0 rgba(34,212,123,.55)}70%{box-shadow:0 0 0 14px rgba(34,212,123,0)}100%{box-shadow:0 0 0 0 rgba(34,212,123,0)}}
 .fab-dot{position:absolute;top:3px;right:3px;width:14px;height:14px;border-radius:50%;background:var(--red);border:2px solid var(--bg)}
 .fab.on .fab-dot{display:none}
@@ -346,23 +353,21 @@ button.code:active{transform:scale(.97)}
       <span class="brand-name">DESMONTA <b>OFERTAS</b></span>
     </a>
     <div class="acts">
-      <button class="icon-btn" id="themeBtn" type="button" aria-label="Trocar entre tema claro e escuro"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
-      <a class="icon-btn" href="#alerta" aria-label="Criar alerta de oferta"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></a>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Trocar entre tema claro e escuro"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+      <a class="icon-btn" href="#alerta" aria-label="Criar alerta de oferta"><svg class="bell" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></a>
     </div>
   </div>
   <div class="wrap tabs" role="tablist" aria-label="Tipos de oferta">
     <button class="tab" role="tab" data-tab="alta" aria-selected="true"><svg class="ic-fire" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path class="fo" fill="var(--fire)" d="M12.6 1.5c.6 3.5-1.1 5.6-2.8 7.4C8.1 10.7 6 12.7 6 15.7A6 6 0 0 0 12 22a6 6 0 0 0 6-6.2c0-2.2-1-4-2-5.3-.3 1.4-1.2 2.6-2.3 3.2.8-4.3-.2-9-1.1-12.2z"/><path class="fi" fill="var(--fire-core)" d="M12 22a3.2 3.2 0 0 0 3.2-3.3c0-1.5-.9-2.6-1.7-3.5-.2.9-.8 1.6-1.5 2 .2-1.6-.3-3.2-1.2-4.4-.2 1.7-1.2 2.7-1.9 3.6-.6.8-1.1 1.5-1.1 2.6A3.2 3.2 0 0 0 12 22z"/></svg>Em alta</button>
     <button class="tab" role="tab" data-tab="recentes" aria-selected="false"><svg class="ic-clock" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line class="hm" x1="12" y1="12" x2="12" y2="6.2"/><line class="hh" x1="12" y1="12" x2="15.4" y2="13.6"/></svg>Recentes</button>
     <button class="tab" role="tab" data-tab="cair" aria-selected="false"><svg class="ic-down" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="mv"><path d="M3 7l7 7 4-4 7 7"/><path d="M21 11v6h-6"/></g></svg>Preço prestes a cair</button>
-    <button class="tab" role="tab" data-tab="pres50" aria-selected="false">🎁 Presentes até R$ 50</button>
-    <button class="tab" role="tab" data-tab="pres100" aria-selected="false">🎁 Presentes até R$ 100</button>
   </div>
 </header>
 
 <main class="wrap" id="topo">
   <section class="hero">
     <p class="livebar"><span class="onair"><span class="rdot" aria-hidden="true"></span>Ao vivo</span><span class="next"><span id="nextLbl" class="shine">Atualizando ofertas em</span> <b id="nextT" class="shine">1:00</b></span></p>
-    <h1 aria-label="A gente desmonta o preço antes de você comprar."><span aria-hidden="true">A gente <span class="dm"><span class="lt" style="--s:-.15em;--x:-.04em;--y:-.2em;--r:-12deg;--x2:.03em;--y2:.17em;--r2:10deg;--d:0s"><span class="t">d</span><span class="b">d</span></span><span class="lt" style="--s:-.1em;--x:.03em;--y:-.24em;--r:9deg;--x2:-.02em;--y2:.13em;--r2:-8deg;--d:.06s"><span class="t">e</span><span class="b">e</span></span><span class="lt" style="--s:-.06em;--x:-.03em;--y:-.15em;--r:-6deg;--x2:.04em;--y2:.21em;--r2:12deg;--d:.12s"><span class="t">s</span><span class="b">s</span></span><span class="lt" style="--s:-.02em;--x:.02em;--y:-.21em;--r:5deg;--x2:-.03em;--y2:.15em;--r2:-9deg;--d:.18s"><span class="t">m</span><span class="b">m</span></span><span class="lt" style="--s:.02em;--x:-.02em;--y:-.17em;--r:-10deg;--x2:.02em;--y2:.19em;--r2:7deg;--d:.24s"><span class="t">o</span><span class="b">o</span></span><span class="lt" style="--s:.06em;--x:.04em;--y:-.22em;--r:8deg;--x2:-.04em;--y2:.14em;--r2:-6deg;--d:.3s"><span class="t">n</span><span class="b">n</span></span><span class="lt" style="--s:.1em;--x:-.03em;--y:-.16em;--r:-7deg;--x2:.03em;--y2:.2em;--r2:11deg;--d:.36s"><span class="t">t</span><span class="b">t</span></span><span class="lt" style="--s:.15em;--x:.03em;--y:-.23em;--r:11deg;--x2:-.02em;--y2:.16em;--r2:-10deg;--d:.42s"><span class="t">a</span><span class="b">a</span></span></span> o preço antes de você comprar.</span></h1>
+    <h1 aria-label="Desmontamos o preço antes de você comprar."><span aria-hidden="true"><span class="dm"><span class="lt" style="--s:-.15em;--x:-.04em;--y:-.2em;--r:-12deg;--x2:.03em;--y2:.17em;--r2:10deg;--d:0s"><span class="t">D</span><span class="b">D</span></span><span class="lt" style="--s:-.1em;--x:.03em;--y:-.24em;--r:9deg;--x2:-.02em;--y2:.13em;--r2:-8deg;--d:.06s"><span class="t">e</span><span class="b">e</span></span><span class="lt" style="--s:-.06em;--x:-.03em;--y:-.15em;--r:-6deg;--x2:.04em;--y2:.21em;--r2:12deg;--d:.12s"><span class="t">s</span><span class="b">s</span></span><span class="lt" style="--s:-.02em;--x:.02em;--y:-.21em;--r:5deg;--x2:-.03em;--y2:.15em;--r2:-9deg;--d:.18s"><span class="t">m</span><span class="b">m</span></span><span class="lt" style="--s:.02em;--x:-.02em;--y:-.17em;--r:-10deg;--x2:.02em;--y2:.19em;--r2:7deg;--d:.24s"><span class="t">o</span><span class="b">o</span></span><span class="lt" style="--s:.06em;--x:.04em;--y:-.22em;--r:8deg;--x2:-.04em;--y2:.14em;--r2:-6deg;--d:.3s"><span class="t">n</span><span class="b">n</span></span><span class="lt" style="--s:.1em;--x:-.03em;--y:-.16em;--r:-7deg;--x2:.03em;--y2:.2em;--r2:11deg;--d:.36s"><span class="t">t</span><span class="b">t</span></span><span class="lt" style="--s:.15em;--x:.03em;--y:-.23em;--r:11deg;--x2:-.02em;--y2:.16em;--r2:-10deg;--d:.42s"><span class="t">a</span><span class="b">a</span></span><span class="lt" style="--s:.19em;--x:-.02em;--y:-.19em;--r:-8deg;--x2:.03em;--y2:.18em;--r2:9deg;--d:.48s"><span class="t">m</span><span class="b">m</span></span><span class="lt" style="--s:.23em;--x:.03em;--y:-.21em;--r:7deg;--x2:-.03em;--y2:.15em;--r2:-7deg;--d:.54s"><span class="t">o</span><span class="b">o</span></span><span class="lt" style="--s:.27em;--x:-.03em;--y:-.17em;--r:-9deg;--x2:.02em;--y2:.2em;--r2:10deg;--d:.6s"><span class="t">s</span><span class="b">s</span></span></span> o preço antes de você comprar.</span></h1>
     <p class="lede">Mais de <span class="nTot">2.000</span> ofertas da Shopee, do Mercado Livre, da Amazon, do Magalu e do AliExpress, selecionadas a dedo: preço, loja, frete e parcelamento conferidos. Se não valesse o seu dinheiro, nem aparecia aqui.</p>
     <div class="bf" role="timer" aria-label="Contagem para a próxima data de ofertas" id="bfBox">
       <div class="bf-top"><p class="bf-title" id="bfTitle"><span class="k">CYBER</span> <span class="r">MONDAY</span></p><span class="bf-date" id="bfDate">30 de novembro</span></div>
@@ -374,11 +379,6 @@ button.code:active{transform:scale(.97)}
       </div>
       <p class="bf-note" id="bfNote">Tá rolando! As ofertas mais quentes estão aqui embaixo.</p>
       <p class="bf-next" id="bfNext" hidden></p>
-    </div>
-    <div class="xmas" id="xmasBox" hidden aria-labelledby="h-xmas">
-      <h2 class="xmas-t" id="h-xmas">🎄 Pra chegar antes do Natal</h2>
-      <ul class="xmas-l" id="xmasList"></ul>
-      <p class="xmas-n">As datas são as previstas pela loja e podem mudar com o CEP. Confira no anúncio antes de pagar.</p>
     </div>
   </section>
 
@@ -422,13 +422,13 @@ button.code:active{transform:scale(.97)}
     <p class="sub">Contas rápidas pra você não comprar errado nem pagar mais do que precisa.</p>
     <div class="tool-tabs" id="toolTabs" role="tablist" aria-label="Ferramentas">
       <button class="chip" type="button" data-tool="btu" aria-pressed="true">Ar-condicionado</button>
+      <button class="chip" type="button" data-tool="cabe" aria-pressed="false">Cabe na sua casa?</button>
+      <button class="chip" type="button" data-tool="cap" aria-pressed="false">Capacidade certa</button>
+      <button class="chip" type="button" data-tool="tv" aria-pressed="false">Tamanho da TV</button>
+      <button class="chip" type="button" data-tool="vista" aria-pressed="false">À vista ou parcelado?</button>
       <button class="chip" type="button" data-tool="pb" aria-pressed="false">Power bank</button>
       <button class="chip" type="button" data-tool="un" aria-pressed="false">Preço por unidade</button>
       <button class="chip" type="button" data-tool="pc" aria-pressed="false">Fonte x placa de vídeo</button>
-      <button class="chip" type="button" data-tool="cabe" aria-pressed="false">Cabe na sua casa?</button>
-      <button class="chip" type="button" data-tool="vista" aria-pressed="false">À vista ou parcelado?</button>
-      <button class="chip" type="button" data-tool="tv" aria-pressed="false">Tamanho da TV</button>
-      <button class="chip" type="button" data-tool="cap" aria-pressed="false">Capacidade certa</button>
     </div>
 
     <div class="panel" id="tool-btu">
@@ -555,16 +555,6 @@ button.code:active{transform:scale(.97)}
     </form>
   </section>
 
-  <section class="sec" id="ajuda" aria-labelledby="h-ajuda">
-    <div class="sec-head"><h2 id="h-ajuda">Dúvidas frequentes</h2></div>
-    <div class="faq">
-      <details><summary>Como funciona o Desmonta Ofertas?</summary><p>A gente garimpa as ofertas da Shopee, do Mercado Livre, da Amazon, do Magalu e do AliExpress e confere preço, loja e frete. Você clica, compra direto na loja e tem a mesma garantia de sempre.</p></details>
-      <details><summary>Comprar por aqui é seguro?</summary><p>É. O pagamento acontece dentro da própria loja (Shopee, Mercado Livre, Amazon, Magalu ou AliExpress). A gente nunca pede seus dados de pagamento.</p></details>
-      <details><summary>O preço que aparece é o final?</summary><p>Oferta boa muda rápido. Se gostou, coloca no carrinho: assim você acompanha o preço e não perde a oferta.</p></details>
-      <details><summary>Por que vocês não cobram nada?</summary><p>Alguns links são de afiliado. Você paga o mesmo preço, e a loja manda uma comissão pequena pra gente. É isso que mantém o site no ar.</p></details>
-      <details><summary>Não achei o que eu queria. E agora?</summary><p>Busca no topo: são mais de <span class="nTot">2.000</span> ofertas. Se ainda não tiver, cria um alerta ou manda no "Conta pra gente" que a gente garimpa e coloca aqui.</p></details>
-    </div>
-  </section>
 
   <section class="sec" id="fale" aria-labelledby="h-fale">
     <div class="sec-head"><h2 id="h-fale">Conta pra gente</h2></div>
@@ -586,6 +576,17 @@ button.code:active{transform:scale(.97)}
         <p class="tip" id="fbHint"></p>
       </div>
     </form>
+  </section>
+
+  <section class="sec" id="ajuda" aria-labelledby="h-ajuda">
+    <div class="sec-head"><h2 id="h-ajuda">Dúvidas frequentes</h2></div>
+    <div class="faq">
+      <details><summary>Como funciona o Desmonta Ofertas?</summary><p>A gente garimpa as ofertas da Shopee, do Mercado Livre, da Amazon, do Magalu e do AliExpress e confere preço, loja e frete. Você clica, compra direto na loja e tem a mesma garantia de sempre.</p></details>
+      <details><summary>Comprar por aqui é seguro?</summary><p>É. O pagamento acontece dentro da própria loja (Shopee, Mercado Livre, Amazon, Magalu ou AliExpress). A gente nunca pede seus dados de pagamento.</p></details>
+      <details><summary>O preço que aparece é o final?</summary><p>Oferta boa muda rápido. Se gostou, coloca no carrinho: assim você acompanha o preço e não perde a oferta.</p></details>
+      <details><summary>Por que vocês não cobram nada?</summary><p>Alguns links são de afiliado. Você paga o mesmo preço, e a loja manda uma comissão pequena pra gente. É isso que mantém o site no ar.</p></details>
+      <details><summary>Não achei o que eu queria. E agora?</summary><p>Busca no topo: são mais de <span class="nTot">2.000</span> ofertas. Se ainda não tiver, cria um alerta ou manda no "Conta pra gente" que a gente garimpa e coloca aqui.</p></details>
+    </div>
   </section>
 
   <section class="sec" id="regras" aria-labelledby="h-regras">
@@ -663,7 +664,7 @@ const RULES = [
 ];
 const GPUS = [["RTX 3050 6 GB",300,"Não precisa de cabo extra"],["RTX 3060 12 GB",550,"Cabo de 8 pinos"],["RTX 4060",550,"Cabo de 8 pinos"],["RTX 5050",550,"Cabo de 8 pinos"],["RTX 5060",550,"Cabo de 8 pinos"],["RTX 5060 Ti",600,"Cabo de 8 pinos"],["RTX 5070",650,"Cabo 12V-2x6 ou adaptador"],["RX 580 8 GB",500,"Cabo de 8 pinos"],["RX 6600",450,"Cabo de 8 pinos"],["RX 7600",550,"Cabo de 8 pinos"]];
 
-const state = {tab:"alta", cat:"todas", q:"", shown:24, fg:false, br:false};
+const state = {tab:"alta", cat:"todas", q:"", shown:1, fg:false, br:false};
 const NATAL = /natal|natalin|papai noel|pisca|pres[eé]pio|guirlanda|panet+one|chocottone|amigo secreto|fest[aã]o/i;
 const GAME = /\b(ps5|ps4|playstation|xbox|nintendo|gamer|gta|dualsense|dualshock|joystick|console|gamepad|headset)\b/i;
 const TREND = [
@@ -729,7 +730,7 @@ function varied(list) {
 
 function card(it) {
   const [lvl, lbl] = strength(it);
-  const bars = lvl ? `<div class="sig" title="Força do desconto"><span class="bars" aria-hidden="true">${[1,2,3,4].map(i => `<i class="${i <= lvl ? "on" : ""}"></i>`).join("")}</span><span>${lbl}</span></div>` : "";
+  const bars = false && lvl ? `<div class="sig" title="Força do desconto"><span class="bars" aria-hidden="true">${[1,2,3,4].map(i => `<i class="${i <= lvl ? "on" : ""}"></i>`).join("")}</span><span>${lbl}</span></div>` : "";
   const flags = it.f.split("").filter(k => FLAGS[k]).slice(0, 3).map(k => `<span class="flag${k === "S" ? " n" : ""}">${FLAGS[k]}</span>`).join("") + (it.sold ? `<span class="flag n">+${esc(it.sold.replace("+", ""))} vendidos</span>` : "");
   const az = it.s === "az";
   const share = "https://wa.me/?text=" + encodeURIComponent(az ? `Olha esse top mais vendido da Amazon: ${it.t} ${it.u}` : `Olha essa oferta: ${it.t} por ${brl(it.p)} ${it.u}`);
@@ -852,12 +853,14 @@ function renderCupons() {
     : `<p class="empty"><b>Nenhum cupom ativo agora.</b><span>Cupom novo entra aqui assim que aparece. Entra no canal do WhatsApp pra receber na hora.</span></p>`;
 }
 
+function blk() { const w = ($("cards") || {}).clientWidth || 340; return Math.max(1, Math.floor((w + 10) / 168)) * 2; }
 function render() {
   const conf = TABS[state.tab];
+  const B = blk();
   $("feedTitle").textContent = conf.t;
   $("feedSub").textContent = conf.s;
   const all = listFor(state.tab).filter(matches);
-  const page = all.slice(0, state.shown);
+  const page = all.slice(0, state.shown * B);
   $("feedCount").textContent = all.length + (state.tab === "cair" ? " no radar" : all.length === 1 ? " oferta" : " ofertas");
   if (!all.length) {
     const what = state.q ? `"${esc(state.q)}"` : esc(CATS[state.cat] || (TREND.find(t => t[0] === state.cat) || [0, "essa categoria"])[1]);
@@ -867,11 +870,11 @@ function render() {
   } else {
     const withTips = state.tab !== "cair" && !state.q;
     const out = [];
-    page.forEach((it, i) => { out.push(state.tab === "cair" ? radarCard(it) : card(it)); if (withTips && (i + 1) % 12 === 0) out.push(tipCard((i + 1) / 12 - 1)); });
+    page.forEach((it, i) => { out.push(state.tab === "cair" ? radarCard(it) : card(it)); if (withTips && (i + 1) % B === 0) out.push(tipCard((i + 1) / B - 1)); });
     $("cards").innerHTML = out.join("");
     $("outside").innerHTML = "";
   }
-  $("moreBtn").hidden = all.length <= state.shown;
+  $("moreBtn").hidden = all.length <= state.shown * B;
   $("clearQ").hidden = !state.q;
 }
 
@@ -885,13 +888,13 @@ function buildChips() {
 }
 
 function setCat(id) {
-  state.cat = id; state.shown = 24;
+  state.cat = id; state.shown = 1;
   document.querySelectorAll("#chips .chip").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.cat === id)));
   render();
 }
 
 function setTab(t) {
-  state.tab = t; state.shown = 24;
+  state.tab = t; state.shown = 1;
   document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === t)));
   render();
 }
@@ -1078,7 +1081,7 @@ function showSheet() {
 document.addEventListener("click", e => {
   const cp = e.target.closest("[data-copy]"); if (cp) { copyFrom($(cp.dataset.copy), "Cupom copiado. Cola no carrinho."); return; }
   const tab = e.target.closest(".tab"); if (tab) { setTab(tab.dataset.tab); return; }
-  const tg = e.target.closest(".tg"); if (tg) { const k = tg.dataset.tg; state[k] = !state[k]; tg.setAttribute("aria-pressed", String(state[k])); state.shown = 24; render(); return; }
+  const tg = e.target.closest(".tg"); if (tg) { const k = tg.dataset.tg; state[k] = !state[k]; tg.setAttribute("aria-pressed", String(state[k])); state.shown = 1; render(); return; }
   const chip = e.target.closest("#chips .chip"); if (chip) { setCat(chip.dataset.cat); return; }
   const tool = e.target.closest("#toolTabs .chip"); if (tool) { showTool(tool.dataset.tool); return; }
   const c1 = e.target.closest("#aCanal .chip");
@@ -1116,9 +1119,9 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 $("sheetOk").addEventListener("click", () => { $("sheet").hidden = true; toast("Boa! Preço de oferta voa."); });
 $("sheetNo").addEventListener("click", () => { $("sheet").hidden = true; });
 
-$("q").addEventListener("input", e => { state.q = e.target.value; state.shown = 24; if (state.tab === "cair" && state.q) setTab("alta"); else render(); });
+$("q").addEventListener("input", e => { state.q = e.target.value; state.shown = 1; if (state.tab === "cair" && state.q) setTab("alta"); else render(); });
 $("clearQ").addEventListener("click", () => { state.q = ""; $("q").value = ""; render(); $("q").focus(); });
-$("moreBtn").addEventListener("click", () => { state.shown += 24; render(); });
+$("moreBtn").addEventListener("click", () => { state.shown += 1; render(); });
 $("themeBtn").addEventListener("click", () => applyTheme(currentTheme() === "dark" ? "light" : "dark"));
 
 ["bLarg","bComp","bPes","bEle","bSol"].forEach(id => $(id).addEventListener("input", calcBTU));
