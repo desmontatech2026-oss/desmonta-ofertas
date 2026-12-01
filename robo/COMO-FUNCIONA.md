@@ -46,7 +46,12 @@ Regra de ouro: o catálogo só cresce. O robô nunca tira oferta do site; só so
 5d. PEDIDOS DO PESSOAL (toda rodada, antes do passo 6): em `robo/pedidos.json` ficam os produtos que o pessoal pediu (família, seguidores, "Conta pra gente"), no formato {"pedido","link","quem","data","status"}.
    - Para cada um com status "pendente": achar o MESMO produto (mesmo modelo e tamanho) no menor preço entre Shopee, Mercado Livre e Amazon, olhando frete e cupom da loja; preferir loja com nota 4,7+ e venda alta. Se o link que mandaram for de outro afiliado (utm_source diferente de an_18362761065 na Shopee), trocar pelo link do Neto.
    - CUIDADO COM A PEGADINHA DA VARIAÇÃO: na Shopee o preço da busca e o "R$ X - R$ Y" é o da variação mais barata (às vezes só o refil ou só os rolos). Abrir o produto, escolher a variação igual à pedida (produto + quantidade) e usar o preço dela. Comparar sempre produto igual com produto igual.
-   - Cupom: conferir se algum cupom do dia (cupons.json) ou cupom da loja vale pra aquele produto (no Mercado Livre aparece "com Cupom" no card e no anúncio). Se valer, passar o nome do cupom junto com o link; se nenhum valer, dizer isso. Se a Shopee pedir captcha, parar a Shopee e seguir só com Mercado Livre e Amazon.
+   - CUPOM É OBRIGATÓRIO NA RESPOSTA (pedido do Neto em 01/12/2026: "com cupom a pessoa se sente confiante em comprar"). Antes de responder, caçar cupom de verdade, nesta ordem:
+     1) o cupom do próprio anúncio: no Mercado Livre, quando aparece "com Cupom", abrir o detalhe e anotar o valor (ex.: "R$ 20 OFF, ativa no anúncio"); na Shopee, o "Cupom da loja"; na Amazon, a caixinha "Aplicar cupom"; no Magalu e AliExpress, o cupom da página do produto;
+     2) os códigos dos grupos (Gatuna, TECNOART, Ofertas Gamer, Morcegão, Motoca): pesquisar dentro deles o nome do produto, a marca e a loja, e pegar o código que vale pra categoria;
+     3) cupons.json do dia e a página oficial de cupons da loja (Mercado Livre /cupons, Magalu, Shopee);
+     4) comparar o preço FINAL com cupom entre as lojas: às vezes o anúncio mais caro fica o mais barato com cupom, e é esse que vai.
+     Mandar o CÓDIGO exato quando tiver ("🎟️ Cupom: MELIVIP22 (testa no carrinho)") ou o valor do cupom do anúncio ("🎟️ Cupom: R$ 20 OFF no próprio anúncio, ativa antes de pagar"). Só escrever "não tem cupom pra ele hoje" depois de passar pelos 4 passos. Se a Shopee pedir captcha, parar a Shopee e seguir só com Mercado Livre e Amazon.
    - Link de afiliado: Shopee em https://affiliate.shopee.com.br/offer/custom_link (colar a URL do produto no campo e clicar em "Obter link"); Mercado Livre no linkbuilder; Amazon com ?tag=desmontatech-20.
    - Shopee vai em `PASTA/novos_ped.txt` (mesmo formato do novos_sp.txt); Mercado Livre vai no novos_ml.txt com a letra P nas flags. A marca P faz a oferta aparecer na faixa "🙋 Vocês pediram, a gente achou" e o robo.py já põe o bloco "🙋 VOCÊS PEDIRAM" no post do canal.
    - Marcar o pedido como "atendido" com o link e o preço, e publicar o `robo/pedidos.json` junto. Na resposta final, listar os pedidos atendidos com o link pronto pro Neto mandar pra quem pediu.
@@ -114,7 +119,13 @@ C) FEITO 01/12/2026 (bloco #espBox no template, lista DATAS_DUPLAS com 12.12, 1.
 
 D) PARA DEPOIS (NÃO FAZER AGORA): selo "✅ cupom testado há X h". Só quando o robô rodar umas 4 vezes por dia; aí cada cupom ganha "testado" com a hora em que foi conferido ativo na página oficial, e o card mostra "testado há 2 h". Com uma rodada por dia não vale (o selo ficaria velho).
 
-E) IDEIAS EM ESPERA (não fazer sem o Neto pedir; só lembrar na resposta final se ele não tiver respondido):
+E) IDEIAS (o Neto respondeu em 01/12/2026; não precisa mais lembrar na resposta final):
+   - FEITO 01/12: calendário do ano todo no cronômetro (datas duplas 1.1 a 12.12, Consumidor, Páscoa, Mães, Namorados, Pais, Crianças, Black Friday, Cyber Monday, Natal) até dez/2027, pro cronômetro nunca zerar. Lista EVENTOS no template: em dez/2027, acrescentar o ano de 2028.
+   - FEITO 01/12: filtros pequenos "🚚 Frete grátis" e "🇧🇷 Envio do Brasil" no canto do título da lista (sem poluir a tela).
+   - FUTURO (só quando o canal estiver bombando): "Oferta do dia" fixa no topo + prompt de vídeo curto dela.
+   - EM ESPERA: comparador de lojas. O Neto gostou, mas tem medo de o site virar "Omnitrix" (informação demais). Só propor com um desenho bem limpo.
+   - NÃO FAZER: favoritos (o Neto não concordou).
+   (lista antiga, pra referência:)
    - "Oferta do dia" fixa no topo do site (1 produto forte) + roteiro curto de vídeo dela no fim da resposta final, pra ajudar a produção de vídeo.
    - Calendário de datas de ofertas no site (12.12, Natal, Liquida de janeiro, Dia do Consumidor 15/03).
    - Mesmo produto em várias lojas lado a lado (comparador), mostrando a mais barata.
