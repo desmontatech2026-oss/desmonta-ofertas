@@ -114,6 +114,20 @@ h1{font-family:var(--f-display);font-weight:900;font-stretch:112%;font-size:clam
 .bf-note{margin:0;font-weight:700;font-size:15px}
 .bf-next{margin:-4px 0 0;font:700 12px var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--bf-red)}
 .bf[hidden]{display:none}
+/* Entrega de Natal */
+.xmas{border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:14px 16px;display:grid;gap:8px;margin-top:10px}
+.xmas[hidden]{display:none}
+.xmas-t{margin:0;font:800 17px var(--f-body);line-height:1.2}
+.xmas-l{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.xmas-l li{display:grid;grid-template-columns:minmax(96px,auto) 1fr;gap:4px 10px;align-items:baseline;font-size:14px;line-height:1.35;padding-top:6px;border-top:1px solid var(--line)}
+.xmas-l li:first-child{border-top:0;padding-top:0}
+.xmas-l b{font-weight:800}
+.xmas-l .intl{display:block;font:700 11px var(--f-mono);letter-spacing:.04em;color:var(--muted)}
+.xmas-n{margin:0;font-size:12.5px;color:var(--muted)}
+@media (max-width:420px){.xmas-l li{grid-template-columns:1fr;gap:2px}}
+/* Especial 12.12 */
+.esp1212[hidden]{display:none}
+.esp-store{margin:14px 0 6px;font:800 15px var(--f-body)}
 
 /* Busca */
 .find{display:grid;gap:10px;padding-block:20px 0}
@@ -337,6 +351,8 @@ button.code:active{transform:scale(.97)}
     <button class="tab" role="tab" data-tab="alta" aria-selected="true"><svg class="ic-fire" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path class="fo" fill="var(--fire)" d="M12.6 1.5c.6 3.5-1.1 5.6-2.8 7.4C8.1 10.7 6 12.7 6 15.7A6 6 0 0 0 12 22a6 6 0 0 0 6-6.2c0-2.2-1-4-2-5.3-.3 1.4-1.2 2.6-2.3 3.2.8-4.3-.2-9-1.1-12.2z"/><path class="fi" fill="var(--fire-core)" d="M12 22a3.2 3.2 0 0 0 3.2-3.3c0-1.5-.9-2.6-1.7-3.5-.2.9-.8 1.6-1.5 2 .2-1.6-.3-3.2-1.2-4.4-.2 1.7-1.2 2.7-1.9 3.6-.6.8-1.1 1.5-1.1 2.6A3.2 3.2 0 0 0 12 22z"/></svg>Em alta</button>
     <button class="tab" role="tab" data-tab="recentes" aria-selected="false"><svg class="ic-clock" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line class="hm" x1="12" y1="12" x2="12" y2="6.2"/><line class="hh" x1="12" y1="12" x2="15.4" y2="13.6"/></svg>Recentes</button>
     <button class="tab" role="tab" data-tab="cair" aria-selected="false"><svg class="ic-down" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="mv"><path d="M3 7l7 7 4-4 7 7"/><path d="M21 11v6h-6"/></g></svg>Preço prestes a cair</button>
+    <button class="tab" role="tab" data-tab="pres50" aria-selected="false">🎁 Presentes até R$ 50</button>
+    <button class="tab" role="tab" data-tab="pres100" aria-selected="false">🎁 Presentes até R$ 100</button>
   </div>
 </header>
 
@@ -356,11 +372,21 @@ button.code:active{transform:scale(.97)}
       <p class="bf-note" id="bfNote">Tá rolando! As ofertas mais quentes estão aqui embaixo.</p>
       <p class="bf-next" id="bfNext" hidden></p>
     </div>
+    <div class="xmas" id="xmasBox" hidden aria-labelledby="h-xmas">
+      <h2 class="xmas-t" id="h-xmas">🎄 Pra chegar antes do Natal</h2>
+      <ul class="xmas-l" id="xmasList"></ul>
+      <p class="xmas-n">As datas são as previstas pela loja e podem mudar com o CEP. Confira no anúncio antes de pagar.</p>
+    </div>
   </section>
 
   <section class="sec" id="cupons" aria-labelledby="h-cupons">
     <div class="sec-head"><h2 id="h-cupons">🎟️ Cupons do dia</h2><p class="count" id="cupCount"></p></div>
     <div id="cupList"></div>
+    <div class="esp1212" id="espBox" hidden>
+      <div class="sec-head"><h2 id="h-esp">🔥 Especial 12.12</h2><p class="count" id="espCount"></p></div>
+      <p class="sub">Cupons da data dupla e as melhores ofertas, separados por loja.</p>
+      <div id="espList"></div>
+    </div>
     <div class="sec-head relh"><h2 id="h-rel">⚡ Ofertas relâmpago</h2><p class="count" id="relCount"></p></div>
     <p class="sub">Desconto por tempo limitado: quando acaba o estoque da oferta, o preço volta.</p>
     <div class="rel" id="relList"></div>
@@ -622,6 +648,8 @@ const HELP = {btu:"Quantos BTU eu preciso?", pb:"Quantas cargas faz?", pc:"Minha
 const TABS = {
   alta: {t:"Em alta", s:"Os mais vendidos e as ofertas do dia agora, com os maiores descontos primeiro."},
   recentes: {t:"Recentes", s:"As ofertas mais novas primeiro."},
+  pres50: {t:"🎁 Presentes até R$ 50", s:"Amigo secreto e lembrancinha: ofertas com desconto de R$ 15 a R$ 50, as mais vendidas primeiro."},
+  pres100: {t:"🎁 Presentes até R$ 100", s:"Presente caprichado sem estourar o orçamento: ofertas com desconto de R$ 50,01 a R$ 100, as mais vendidas primeiro."},
   cair: {t:"Preço prestes a cair", s:"Ainda sem desconto forte. Nas datas de promoção (tipo o 12.12) esses costumam baixar: cria o alerta que a gente avisa."}
 };
 const RULES = [
@@ -668,6 +696,14 @@ function listFor(tab) {
   if (tab === "cair") return DATA.radar.slice();
   const items = DATA.items.slice();
   if (tab === "recentes") return items.sort((a, b) => b.n - a.n);
+  if (tab === "pres50" || tab === "pres100") {
+    const lo = tab === "pres50" ? 15 : 50.01, hi = tab === "pres50" ? 50 : 100;
+    const okCat = /^(beleza|games|brinquedos|casa|natal|moda|audio|celulares|informatica|esporte|eletro|moveis)$/;
+    const nao = /pilha|refil|limpeza|pe[çc]a |parafus|porca|fralda|ra[çc][ãa]o|areia|tapete higi|sab[ãa]o|amaciante|detergente|esponja|filtro|cabo usb|adaptador|pel[íi]cula|capinha|broca|soquete|alicate|mult[íi]metro|trena|galão|gal[ãa]o|escorredor|lixeira|cabide|varal|meia|cueca/i;
+    const sv = it => { const m = String(it.sold || "").match(/([\d,.]+)\s*(mil|mi)?/i); if (!m) return 0; const n = parseFloat(m[1].replace(",", ".")) || 0; return /mi\b|mi\+/i.test(it.sold) ? n * 1e6 : m[2] ? n * 1000 : n; };
+    return items.filter(it => it.s !== "az" && it.p >= lo && it.p <= hi && (it.off || 0) >= 15 && okCat.test(it.c) && !nao.test(it.t))
+      .sort((a, b) => (sv(b) - sv(a)) || ((b.off || 0) - (a.off || 0)) || (b.n - a.n));
+  }
   const season = state.cat === "todas";
   const score = it => (it.f.includes("M") ? 3 : 0) + (it.f.includes("D") ? 2 : 0) + (it.f.includes("R") ? 2 : 0) + (it.sold && /mi\+|\d{2,3}mil/.test(it.sold) ? 3 : it.sold && /mil/.test(it.sold) ? 2 : 0) + (it.off || 0) / 20 + (season && TREND_FN["t:natal"](it) ? 2.5 : 0) + (season && TREND_FN["t:games"](it) ? 2 : 0) + (it.s === "az" ? 3.5 : 0) + ((it.n * 7919) % 100) / 100;
   const sorted = items.sort((a, b) => (b.off || 0) - (a.off || 0) || score(b) - score(a));
@@ -759,6 +795,40 @@ function renderPed() {
   $("pedCount").textContent = ped.length ? ped.length + " atendidos" : "";
   $("pedList").innerHTML = ped.map(card).join("");
   document.querySelectorAll(".pedh").forEach(e => { e.hidden = !ped.length; });
+}
+/* Entrega de Natal: datas que a própria loja divulga (o robô atualiza em toda rodada até 24/12). Sem data oficial: "Confira a data prevista no anúncio". */
+const ENTREGA_NATAL = (DATA.natal && DATA.natal.length) ? DATA.natal : [
+  {s:"ml", txt:"Confira a data prevista no anúncio antes de comprar"},
+  {s:"sp", txt:"Confira a data prevista no anúncio antes de comprar"},
+  {s:"az", txt:"Confira a data prevista no anúncio antes de comprar"},
+  {s:"mg", txt:"Confira a data prevista no anúncio antes de comprar"},
+  {s:"ae", intl:1, txt:"Confira a data prevista no anúncio antes de comprar"}
+];
+function renderNatal() {
+  const now = Date.now(), box = $("xmasBox");
+  if (!box) return;
+  box.hidden = !(now >= T0("2026-12-01") && now < T0("2026-12-25"));
+  if (box.hidden) return;
+  $("xmasList").innerHTML = ENTREGA_NATAL.map(l => `<li><b>${STORE[l.s] || esc(l.s)}</b><span>${esc(l.txt)}${l.intl ? '<span class="intl">🌎 Envio internacional</span>' : ""}</span></li>`).join("");
+}
+/* Especial de data dupla (12.12 e as próximas, tipo 1.1, 2.2): aparece de 4 dias antes até o dia, com os cupons marcados "ev" */
+const DATAS_DUPLAS = [{ev:"1212", nome:"12.12", de:"2026-12-08", d:"2026-12-12"}, {ev:"0101", nome:"1.1", de:"2026-12-28", d:"2027-01-01"}, {ev:"0202", nome:"2.2", de:"2027-01-29", d:"2027-02-02"}, {ev:"0303", nome:"3.3", de:"2027-02-27", d:"2027-03-03"}];
+function renderEsp() {
+  const box = $("espBox"); if (!box) return;
+  const now = Date.now(), dd = DATAS_DUPLAS.find(x => now >= T0(x.de) && now < T0(x.d) + 864e5);
+  if (!dd) { box.hidden = true; return; }
+  const cups = DATA.cupons.filter(c => c.ev === dd.ev && (!c.ate || new Date(c.ate).getTime() > now));
+  const out = [];
+  for (const s of ["sp", "ml", "mg", "ae", "az"]) {
+    const cs = cups.filter(c => c.s === s);
+    const its = s === "az" ? [] : DATA.items.filter(it => it.s === s && (it.off || 0) >= 30).sort((a, b) => b.n - a.n).slice(0, 40).sort((a, b) => (b.off || 0) - (a.off || 0)).slice(0, 4);
+    if (!cs.length && !its.length) continue;
+    out.push(`<h3 class="esp-store">${STORE[s]}</h3>` + (cs.length ? `<div class="cups">${cs.map(c => `<article class="cup"><div class="cup-top"><span class="cup-store">${STORE[c.s]}</span><span class="cup-seen">visto ${esc(c.visto || "")}</span></div><div class="cup-off">${esc(c.off)}</div>${c.nome ? `<p class="cup-min">${esc(c.nome)}</p>` : ""}<p class="cup-rule">${esc(c.regra || "")}</p><div class="cup-codes">${(c.codes || []).slice(0, 2).map(k => `<span class="code">${esc(k)}</span>`).join("")}</div><a class="btn sm" href="${esc(c.u)}" target="_blank" rel="noopener sponsored">Ir pra loja</a></article>`).join("")}</div>` : "") + (its.length ? `<div class="rel">${its.map(card).join("")}</div>` : ""));
+  }
+  box.querySelector("#h-esp").textContent = "🔥 Especial " + dd.nome;
+  $("espCount").textContent = cups.length ? cups.length + " cupons" : "";
+  $("espList").innerHTML = out.join("");
+  box.hidden = !out.length;
 }
 function renderCupons() {
   const now = Date.now();
@@ -1114,7 +1184,7 @@ async function refreshData() {
     const fresh = await r.json();
     if (fresh && fresh.updated && fresh.updated !== DATA.updated) {
       Object.assign(DATA, fresh);
-      buildChips(); render(); renderCupons(); renderRel(); renderPed(); updText();
+      buildChips(); render(); renderCupons(); renderNatal(); renderEsp(); renderRel(); renderPed(); updText();
       toast("Chegaram ofertas novas");
     }
   } catch (e) {}
@@ -1157,7 +1227,7 @@ $("popBar").addEventListener("pointermove", e => {
 try { const saved = localStorage.getItem("dm-theme"); if (saved) document.documentElement.setAttribute("data-theme", saved); } catch (e) {}
 $("cGpu").innerHTML = GPUS.map((g, i) => `<option value="${i}"${g[0] === "RTX 5060" ? " selected" : ""}>${g[0]}</option>`).join("");
 $("rules").innerHTML = RULES.map(r => `<li><b>${CHECK}${esc(r[0])}</b><span>${esc(r[1])}</span></li>`).join("");
-renderCupons(); renderRel(); renderPed();
+renderCupons(); renderNatal(); renderEsp(); renderRel(); renderPed();
 buildChips();
 render();
 updText(); setInterval(updText, 30000);

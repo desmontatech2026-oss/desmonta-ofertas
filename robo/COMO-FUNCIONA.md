@@ -24,6 +24,19 @@ Regra de ouro: o catálogo só cresce. O robô nunca tira oferta do site; só so
    - gravar em `PASTA/novos_az.txt`: `categoria|titulo|ASIN|id_da_imagem` (o id é o trecho entre `/images/I/` e o primeiro ponto);
    - o link fica `https://www.amazon.com.br/dp/ASIN?tag=desmontatech-20` e o card NÃO mostra preço: o acordo de associados só permite preço vindo da API oficial. Quando a API liberar (3 vendas qualificadas), dá pra mostrar preço.
    - Mercado Livre também tem a página `https://www.mercadolivre.com.br/ofertas` com os mais vendidos do dia (mostra "+Nmil vendidos").
+5g. MAGALU (Influenciador Magalu, liberado pelo Neto em 29/11/2026; loja "magazinedesmontatech", já logado no Chrome):
+   - numa aba em https://www.magazinevoce.com.br/magazinedesmontatech/ buscar por fetch as páginas `/magazinedesmontatech/selecao/ofertasdodia/?sortOrientation=desc&sortType=soldQuantity` e `/magazinedesmontatech/busca/<palavra+com+mais>/?sortOrientation=desc&sortType=soldQuantity` (use as palavras do Mercado Livre do plano) e ler o JSON do `<script id="__NEXT_DATA__">` em `props.pageProps.data.search.products`;
+   - preço: `price.price` é o "de", `price.bestPrice` é o do Pix (o que vai no card), `price.fullPrice` é o parcelado. Pegar só disponível, nota 4,5+, 50+ avaliações (300+ se o vendedor não for 1p) e "por" até 80% do "de" (desconto de 20%+); uns 2 por palavra e uns 8 das ofertas do dia. Fazer a busca dentro de um `(async()=>{...})()` e consultar o resultado depois, porque a chamada tem limite de 45 s;
+   - o link de afiliado é o próprio endereço da loja: `https://www.magazinevoce.com.br/magazinedesmontatech/<qualquer-slug>/p/<codigo>/<a>/<b>/` (o slug pode ser o nome do produto simplificado);
+   - gravar `PASTA/novos_mg.txt`: `categoria|titulo|preco_pix|preco_de||x/<loja>/<sku>/<arquivo da foto>|magazinedesmontatech/<slug>/p/<codigo>/<a>/<b>/`. O CDN do Magalu bloqueia download fora do navegador, então o card usa a foto direto do Magalu (campo `im`), sem folha de sprite;
+   - cupons do Magalu: página https://especiais.magazineluiza.com.br/magazinevoce/cupons/ (os códigos estão nas imagens: baixar as imagens `assets/mvc/*.png` e olhar). Entram no cupons.json com "s":"mg" e "u":"https://www.magazinevoce.com.br/magazinedesmontatech/". Um uso por CPF.
+5h. ALIEXPRESS (Portais de Afiliados, liberado pelo Neto em 29/11/2026; já logado no Chrome):
+   - numa aba em https://portals.aliexpress.com/affiportals/web/ad_center.htm, buscar por fetch `/material/productRecommend.do?requireCouponCode=&freeShipping=&shipTo=BR&currency=BRL&language=pt&pageSize=40&pageNum=N&type=1` (páginas 1 a 4; `data.results`);
+   - filtrar nota (`commentScore`) 4,6+, `totalTranpro3` 1000+, sem "aleatório", réplica ou cílios; pegar os que mais vendem (`sales30Day`);
+   - link de afiliado e preço real: `/promote/promoteNow.do?productId=<itemId>&trackingId=default&language=pt_BR&shipTo=BR&currency=BRL&subChannel=fp` devolve `currentPrice`, `originPrice` e `creativityCopywriters[0].promoteUrl` (https://s.click.aliexpress.com/e/...). Descartar desconto acima de 80% (preço "de" inflado, tipo fone de R$ 12 "de R$ 122");
+   - qualquer página do AliExpress vira link de afiliado com `/tools/linkGenerate/generatePromotionLink.htm?trackId=default&targetUrl=<url codificada>` (a home já está em https://s.click.aliexpress.com/e/_c3PCzjHT);
+   - gravar `PASTA/novos_ae.txt`: `categoria|titulo|preco|preco_de|vendidos|url da foto|codigo depois de https://s.click.aliexpress.com/e/`;
+   - cupons: o "Centro de Códigos" do portal ainda está vazio pra conta nova; códigos do AliExpress que aparecem nos grupos (ex.: BLACKAE4 no Morcegão Promos, "+ Moedas no APP") entram com "s":"ae" e o link da home acima.
 5c. Cupons do dia e relâmpago (toda rodada; ficam logo abaixo da Black Friday no site):
    - Mercado Livre: abrir https://www.mercadolivre.com.br/cupons/filter?most_used=true e ler os cupons (nome, % ou R$ OFF, compra mínima, limite, vencimento, "Está esgotando!"). Não ler nem mostrar dados da conta (endereço etc.).
    - Shopee: abrir https://shopee.com.br/m/cupom-de-desconto e ler os cupons gerais e de categoria (nome, desconto, compra mínima).
@@ -58,7 +71,7 @@ Regra de ouro: o catálogo só cresce. O robô nunca tira oferta do site; só so
    - Conferir https://desmonta-ofertas.pages.dev: cards aparecendo e o primeiro link indo pra s.shopee.com.br, meli.la ou amazon.com.br. Nunca criar token nem mexer nas configurações do GitHub ou da Cloudflare.
 8. Conferir o site publicado: abrir o link, ver se os cards aparecem e se a foto do primeiro card leva para s.shopee.com.br ou meli.la.
 8b. POSTAR NO CANAL DO WHATSAPP (obrigatório em toda rodada, pedido do Neto em 23/11/2026):
-   - revisar o `canal.txt` com nomes curtos e naturais (3 a 6 palavras), o primeiro produto sendo o que mais engatilha a compra (a foto dele vira a prévia);
+   - revisar o `canal.txt` com nomes curtos e naturais (3 a 6 palavras), o primeiro produto sendo o que mais engatilha a compra (a foto dele vira a prévia); misturar as lojas (Shopee, Mercado Livre, Magalu, AliExpress) e deixar claro que tem oferta das 5 lojas no site;
    - abrir https://web.whatsapp.com/ (já logado no Chrome do Neto), clicar por JavaScript em `[aria-label="Canais"]` e abrir o canal "Desmonta Ofertas" na `[aria-label="Lista de canais"]` (disparar mousedown/mouseup/click no `span[title]` da linha);
    - colar o texto no `#main footer [contenteditable="true"]` com um ClipboardEvent('paste') com DataTransfer 'text/plain', esperar uns 5 s (prévia do link) e clicar em `#main footer [aria-label="Enviar"]`;
    - conferir no fim do `#main` que o post saiu. Não abrir nem ler outras conversas. Se o WhatsApp pedir QR code/login, parar e avisar.
@@ -71,9 +84,39 @@ Regra de ouro: o catálogo só cresce. O robô nunca tira oferta do site; só so
     - depois o texto de `canal.txt`, com os mesmos nomes.
 
 ## Regras
-- Só links de afiliado nos produtos: meli.la, s.shopee.com.br e amazon.com.br/dp/...?tag=desmontatech-20.
+- Só links de afiliado nos produtos: meli.la, s.shopee.com.br, amazon.com.br/dp/...?tag=desmontatech-20, www.magazinevoce.com.br/magazinedesmontatech/... e s.click.aliexpress.com/e/....
 - Amazon: liberada pelo Neto. Sem preço no card até a conta ter acesso à API oficial; poucos produtos por rodada, só da lista de mais vendidos.
 - Nunca deixar o navegador baixar arquivo no PC; nunca mexer em configuração das contas.
 - Trabalhar por JavaScript nas abas, sem mexer o mouse na tela do Neto.
 - Se aparecer login ou captcha, parar sem contornar e avisar.
 - Nunca rodar o robo.py duas vezes na mesma pasta: a segunda rodada soma tudo de novo. Se precisar refazer, começar de uma cópia limpa do ofertas.json baixado.
+
+## TAREFAS PEDIDAS PELO NETO EM 30/11/2026 (A, B e C FEITAS em 01/12/2026)
+Mexer só no `robo/template.txt` (e no robo.py se precisar), gerar o site e publicar como sempre (artifact + GitHub, incluindo `robo/template.txt` e este arquivo). Conferir no celular (390 px) e no computador que nada ficou com espaço em branco sobrando ou desalinhado.
+
+A) FEITO 01/12/2026. CONTAGEM DE ENTREGA DO NATAL (bloco logo abaixo do cronômetro, de 01/12 até 24/12). No template: bloco #xmasBox, aparece de 01/12 a 24/12 e some sozinho em 25/12. As linhas vêm de `natal` no ofertas.json (lista de {"s":"ml|sp|az|mg|ae","txt":"Peça até 18/12 (entrega prevista até 24/12)","intl":1 se envio internacional}); sem esse campo, cada loja mostra "Confira a data prevista no anúncio antes de comprar". Em cada rodada até 24/12: achar a data oficial de cada loja e gravar o campo `natal` no ofertas.json antes de rodar o robo.py.
+   - Título: "🎄 Pra chegar antes do Natal". Uma linha por loja: Mercado Livre, Shopee, Amazon, Magalu e AliExpress.
+   - Cada linha diz o ÚLTIMO DIA pra pedir com "entrega prevista até 24/12", com a data que a PRÓPRIA LOJA divulga (página oficial de Natal/prazos da loja ou o "chegará dia X" do anúncio). Nunca calcular por conta própria, nunca inventar prazo médio.
+   - Escrita obrigatória: "Entrega prevista: dia 22/12" ou "Peça até 18/12 (entrega prevista até 24/12)". PROIBIDO "chega em X dias", "chega em uma semana", "chega antes do Natal com certeza". Sempre a palavra "prevista".
+   - Separar envio do Brasil e envio internacional: AliExpress e qualquer oferta com envio internacional ganham a marca "🌎 Envio internacional" e a data prevista que a loja mostrar (se a loja der intervalo, mostrar o intervalo: "entrega prevista entre 20/12 e 05/01"). Se a data prevista passar do dia 24/12, escrever "⚠️ Não chega antes do Natal".
+   - Se não achar a data oficial de uma loja, a linha dela fica "Confira a data prevista no anúncio antes de comprar" (nada de chute).
+   - Na faixa de baixo: "As datas são as previstas pela loja e podem mudar com o CEP. Confira no anúncio antes de pagar."
+   - Atualizar essas datas em toda rodada até 24/12 e esconder o bloco a partir de 25/12.
+
+B) FEITO 01/12/2026. ABA "🎁 Presentes até R$ 50" e "🎁 Presentes até R$ 100" (filtros novos nas abas do topo; abas pres50/pres100 no template)
+   - Até R$ 50: preço de R$ 15 a R$ 50; até R$ 100: de R$ 50,01 a R$ 100. Só oferta com desconto, nota boa e que sirva de presente (beleza, kits, games acessórios, brinquedos, casa bonita, natal, moda, gadgets). Tirar coisa sem cara de presente (pilha, refil, ferramenta de limpeza, peça de carro, fralda, ração, mercado).
+   - Amazon fica fora (não mostra preço). Ordem: mais vendidos e maior desconto primeiro.
+   - Divulgar no post do canal da rodada: "🎁 Amigo secreto? Tem aba de presente até R$ 50 e até R$ 100 no site".
+
+C) FEITO 01/12/2026 (bloco #espBox no template, lista DATAS_DUPLAS com 12.12, 1.1, 2.2 e 3.3; aparece 4 dias antes até o dia). FAIXA DA DATA DUPLA 12.12 (de 08/12 até 12/12; depois reaproveitar pra próximas datas iguais tipo 1.1, 2.2, 3.3...)
+   - Bloco "🔥 Especial 12.12" logo abaixo dos cupons: junta num lugar só os cupons de 12.12 de cada loja (Shopee, Mercado Livre, Magalu, AliExpress, Amazon) e as melhores ofertas da data, organizados por loja.
+   - Nos dias 08 a 12/12, garimpar nos grupos e nas páginas oficiais os cupons com "12.12" no nome e marcar no cupons.json com "ev":"1212". O bloco usa esse campo. Fora do período o bloco some sozinho.
+
+D) PARA DEPOIS (NÃO FAZER AGORA): selo "✅ cupom testado há X h". Só quando o robô rodar umas 4 vezes por dia; aí cada cupom ganha "testado" com a hora em que foi conferido ativo na página oficial, e o card mostra "testado há 2 h". Com uma rodada por dia não vale (o selo ficaria velho).
+
+E) IDEIAS EM ESPERA (não fazer sem o Neto pedir; só lembrar na resposta final se ele não tiver respondido):
+   - "Oferta do dia" fixa no topo do site (1 produto forte) + roteiro curto de vídeo dela no fim da resposta final, pra ajudar a produção de vídeo.
+   - Calendário de datas de ofertas no site (12.12, Natal, Liquida de janeiro, Dia do Consumidor 15/03).
+   - Mesmo produto em várias lojas lado a lado (comparador), mostrando a mais barata.
+   - Favoritos no site (coração no card, guardado só no aparelho da pessoa).
+   - Filtro "Frete grátis" e "Envio do Brasil" nas abas.
