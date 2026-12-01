@@ -147,6 +147,9 @@ h1{font-family:var(--f-display);font-weight:900;font-stretch:112%;font-size:clam
 .sec{padding-block:28px 4px;display:grid;gap:12px;scroll-margin-top:118px}
 .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}
 h2{font-family:var(--f-display);font-weight:800;font-stretch:110%;font-size:clamp(22px,5.6vw,30px);line-height:1.05;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.tgl{display:flex;gap:6px;margin-left:auto}
+.tg{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:4px 10px;font:600 12px var(--f-body);cursor:pointer;white-space:nowrap}
+.tg[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .count{font:700 12px var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:0}
 .sub{margin:-4px 0 0;color:var(--muted);max-width:62ch}
 
@@ -406,7 +409,7 @@ button.code:active{transform:scale(.97)}
   </div>
 
   <section class="sec" id="feed" aria-labelledby="feedTitle">
-    <div class="sec-head"><h2 id="feedTitle">Em alta</h2><p class="count" id="feedCount"></p></div>
+    <div class="sec-head"><h2 id="feedTitle">Em alta</h2><div class="tgl" role="group" aria-label="Filtros de entrega"><button class="tg" type="button" data-tg="fg" aria-pressed="false">🚚 Frete grátis</button><button class="tg" type="button" data-tg="br" aria-pressed="false">🇧🇷 Envio do Brasil</button></div><p class="count" id="feedCount"></p></div>
     <p class="sub" id="feedSub"></p>
     <div class="cards" id="cards"></div>
     <button class="btn ghost more" id="moreBtn" type="button" hidden>Ver mais ofertas</button>
@@ -660,7 +663,7 @@ const RULES = [
 ];
 const GPUS = [["RTX 3050 6 GB",300,"Não precisa de cabo extra"],["RTX 3060 12 GB",550,"Cabo de 8 pinos"],["RTX 4060",550,"Cabo de 8 pinos"],["RTX 5050",550,"Cabo de 8 pinos"],["RTX 5060",550,"Cabo de 8 pinos"],["RTX 5060 Ti",600,"Cabo de 8 pinos"],["RTX 5070",650,"Cabo 12V-2x6 ou adaptador"],["RX 580 8 GB",500,"Cabo de 8 pinos"],["RX 6600",450,"Cabo de 8 pinos"],["RX 7600",550,"Cabo de 8 pinos"]];
 
-const state = {tab:"alta", cat:"todas", q:"", shown:24};
+const state = {tab:"alta", cat:"todas", q:"", shown:24, fg:false, br:false};
 const NATAL = /natal|natalin|papai noel|pisca|pres[eé]pio|guirlanda|panet+one|chocottone|amigo secreto|fest[aã]o/i;
 const GAME = /\b(ps5|ps4|playstation|xbox|nintendo|gamer|gta|dualsense|dualshock|joystick|console|gamepad|headset)\b/i;
 const TREND = [
@@ -685,6 +688,8 @@ function strength(it) {
 
 function matches(it) {
   const cc = it.c2 || it.c;
+  if (state.fg && !(it.f || "").includes("F")) return false;
+  if (state.br && it.s === "ae") return false;
   if (state.cat.startsWith("t:")) { if (!TREND_FN[state.cat](it)) return false; }
   else if (state.cat !== "todas" && cc !== state.cat) return false;
   if (!state.q) return true;
@@ -908,7 +913,26 @@ const EVENTOS = [
   {k:"CYBER", r:"MONDAY", d:"2026-11-30", ate:"2026-12-01", dt:"30 de novembro", nome:"Cyber Monday"},
   {k:"DIA", r:"12.12", d:"2026-12-12", ate:"2026-12-13", dt:"12 de dezembro", nome:"12.12", pre:"Data dupla é dia de cupom grande na Shopee, no Mercado Livre e no AliExpress. Cria um alerta que a gente avisa quando baixar."},
   {k:"OFERTAS DE", r:"NATAL", d:"2026-12-25", ate:"2026-12-26", dt:"25 de dezembro", nome:"Natal", pre:"Compra o presente cedo: perto do Natal o frete atrasa e o preço sobe."},
-  {k:"DIA DO", r:"CONSUMIDOR", d:"2027-03-15", ate:"2027-03-16", dt:"15 de março", nome:"Dia do Consumidor", pre:"A maior data de ofertas do primeiro semestre."}
+  {k:"DATA", r:"1.1", d:"2027-01-01", ate:"2027-01-02", dt:"1º de janeiro", nome:"1.1", pre:"Primeira data dupla do ano: cupom de Ano Novo na Shopee e no AliExpress."},
+  {k:"DATA", r:"2.2", d:"2027-02-02", ate:"2027-02-03", dt:"2 de fevereiro", nome:"2.2", pre:"Data dupla: dia de cupom na Shopee, no Mercado Livre e no AliExpress."},
+  {k:"DATA", r:"3.3", d:"2027-03-03", ate:"2027-03-04", dt:"3 de março", nome:"3.3", pre:"Data dupla: dia de cupom na Shopee, no Mercado Livre e no AliExpress."},
+  {k:"DIA DO", r:"CONSUMIDOR", d:"2027-03-15", ate:"2027-03-16", dt:"15 de março", nome:"Dia do Consumidor", pre:"A maior data de ofertas do primeiro semestre."},
+  {k:"OFERTAS DE", r:"PÁSCOA", d:"2027-03-28", ate:"2027-03-29", dt:"28 de março", nome:"Páscoa", pre:"Chocolate e presente de Páscoa: compra antes que o preço sobe na última semana."},
+  {k:"DATA", r:"4.4", d:"2027-04-04", ate:"2027-04-05", dt:"4 de abril", nome:"4.4", pre:"Data dupla: dia de cupom na Shopee, no Mercado Livre e no AliExpress."},
+  {k:"DATA", r:"5.5", d:"2027-05-05", ate:"2027-05-06", dt:"5 de maio", nome:"5.5", pre:"Data dupla: dia de cupom na Shopee, no Mercado Livre e no AliExpress."},
+  {k:"DIA DAS", r:"MÃES", d:"2027-05-09", ate:"2027-05-10", dt:"9 de maio", nome:"Dia das Mães", pre:"Presente da mãe: compra cedo pra chegar a tempo."},
+  {k:"DATA", r:"6.6", d:"2027-06-06", ate:"2027-06-07", dt:"6 de junho", nome:"6.6", pre:"Data dupla: dia de cupom na Shopee, no Mercado Livre e no AliExpress."},
+  {k:"DIA DOS", r:"NAMORADOS", d:"2027-06-12", ate:"2027-06-13", dt:"12 de junho", nome:"Dia dos Namorados", pre:"Presente pro mozão: compra cedo pra chegar a tempo."},
+  {k:"DATA", r:"7.7", d:"2027-07-07", ate:"2027-07-08", dt:"7 de julho", nome:"7.7", pre:"Data dupla: dia de cupom na Shopee, no Mercado Livre e no AliExpress."},
+  {k:"DIA DOS", r:"PAIS", d:"2027-08-08", ate:"2027-08-09", dt:"8 de agosto", nome:"Dia dos Pais", pre:"Presente do pai: compra cedo pra chegar a tempo."},
+  {k:"DATA", r:"9.9", d:"2027-09-09", ate:"2027-09-10", dt:"9 de setembro", nome:"9.9", pre:"Data dupla: dia de cupom na Shopee, no Mercado Livre e no AliExpress."},
+  {k:"DATA", r:"10.10", d:"2027-10-10", ate:"2027-10-11", dt:"10 de outubro", nome:"10.10", pre:"Data dupla: dia de cupom na Shopee, no Mercado Livre e no AliExpress."},
+  {k:"DIA DAS", r:"CRIANÇAS", d:"2027-10-12", ate:"2027-10-13", dt:"12 de outubro", nome:"Dia das Crianças", pre:"Brinquedo sobe de preço perto da data: compra antes."},
+  {k:"DATA", r:"11.11", d:"2027-11-11", ate:"2027-11-12", dt:"11 de novembro", nome:"11.11", pre:"A maior data dupla do ano: cupom pesado no AliExpress e na Shopee."},
+  {k:"BLACK", r:"FRIDAY", d:"2027-11-26", ate:"2027-11-27", dt:"26 de novembro", nome:"Black Friday", pre:"A maior data de ofertas do Brasil. Cria um alerta que a gente avisa."},
+  {k:"CYBER", r:"MONDAY", d:"2027-11-29", ate:"2027-11-30", dt:"29 de novembro", nome:"Cyber Monday"},
+  {k:"DIA", r:"12.12", d:"2027-12-12", ate:"2027-12-13", dt:"12 de dezembro", nome:"12.12", pre:"Data dupla é dia de cupom grande na Shopee, no Mercado Livre e no AliExpress."},
+  {k:"OFERTAS DE", r:"NATAL", d:"2027-12-25", ate:"2027-12-26", dt:"25 de dezembro", nome:"Natal", pre:"Compra o presente cedo: perto do Natal o frete atrasa e o preço sobe."}
 ];
 const T0 = s => new Date(s + "T00:00:00-03:00").getTime();
 function eventoAtual() {
@@ -1054,6 +1078,7 @@ function showSheet() {
 document.addEventListener("click", e => {
   const cp = e.target.closest("[data-copy]"); if (cp) { copyFrom($(cp.dataset.copy), "Cupom copiado. Cola no carrinho."); return; }
   const tab = e.target.closest(".tab"); if (tab) { setTab(tab.dataset.tab); return; }
+  const tg = e.target.closest(".tg"); if (tg) { const k = tg.dataset.tg; state[k] = !state[k]; tg.setAttribute("aria-pressed", String(state[k])); state.shown = 24; render(); return; }
   const chip = e.target.closest("#chips .chip"); if (chip) { setCat(chip.dataset.cat); return; }
   const tool = e.target.closest("#toolTabs .chip"); if (tool) { showTool(tool.dataset.tool); return; }
   const c1 = e.target.closest("#aCanal .chip");
