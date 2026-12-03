@@ -89,8 +89,7 @@ Regra de ouro: o catálogo só cresce. O robô nunca tira oferta do site; só so
     - depois o texto de `story.txt`, revisado: nomes de produto curtos e naturais (3 a 6 palavras), sem link;
     - depois o texto de `canal.txt`, com os mesmos nomes.
 
-## PENDENTE PARA A RODADA DE 02/12/2026 (uma vez só; depois apagar este bloco)
-- O site mudou em 02/12 sem o Chrome ligado: no passo 7b, mandar pro GitHub, além de index.html e ofertas.json, os arquivos robo/robo.py, robo/template.txt e robo/COMO-FUNCIONA.md (pasta .../upload/main/robo).
+## PENDENTE PARA A RODADA DE 03/12/2026 (uma vez só; depois apagar este bloco)
 - Fazer o passo 5i (ofertas grandes) caprichado nesta rodada: o Neto quer ver iPhone, PS5, Xiaomi, PC pronto e robô aspirador no site.
 
 ## Visual do site (pedido do Neto em 01/12/2026; manter assim)
@@ -104,7 +103,7 @@ Regra de ouro: o catálogo só cresce. O robô nunca tira oferta do site; só so
 - Ordem das abas (02/12/2026): "Em alta" = o que mais vende entre as ofertas das últimas rodadas, Shopee e Mercado Livre intercalados, com um produto caro a cada 8 e Magalu/AliExpress no meio; muda sozinha a cada rodada. "Recentes" = as novidades da última rodada, as que mais vendem primeiro. "Preço prestes a cair" = o robo.py troca o radar todo dia (só 12 da rodada anterior ficam, no fim).
 - Sino dourado de igreja batendo (pancada + balanço que diminui) com duas marquinhas de vibração coladas nele. Lua: escurinha no tema claro; branquinha, brilhando e pulsando no tema escuro; sem giro ao clicar. As duas engrenagens (título e botão do canal) dão voltas contínuas e leves (6 s por volta); a do canal também pulsa.
 - "Em alta": texto "Sucesso de vendas neste instante. Pra você comparar Shopee, Mercado Livre, Amazon, AliExpress e Magalu, lado a lado." e as 5 lojas intercaladas. "Preço prestes a cair" começa mesclando produtos caros (PS5, iPhone, máquina de lavar...).
-- Análise de visitas: o template já tem as variáveis CLARITY_ID e PIXEL_ID no fim do <head>. Quando o Neto mandar o código do projeto do Microsoft Clarity e o ID do Pixel da Meta, é só colar lá (grátis). Não criar conta por ele.
+- Análise de visitas (ligada em 02/12/2026): Microsoft Clarity projeto "Desmonta Ofertas" (código zn1ww2fz15, clarity.microsoft.com, conta do Neto) e Pixel da Meta "Desmonta Ofertas" (ID 1338848695038057, conta de anúncios 2657664008008549). Os dois ficam nas variáveis CLARITY_ID e PIXEL_ID no fim do <head> do template; nunca apagar.
 
 ## Regras
 - Só links de afiliado nos produtos: meli.la, s.shopee.com.br, amazon.com.br/dp/...?tag=desmontatech-20, www.magazinevoce.com.br/magazinedesmontatech/... e s.click.aliexpress.com/e/....
