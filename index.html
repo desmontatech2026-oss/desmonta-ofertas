@@ -1,4 +1,10 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>
+/* Análise de visitas (grátis). Colar aqui o código do projeto do Microsoft Clarity e o ID do Pixel da Meta. Vazio = desligado. */
+var CLARITY_ID = "", PIXEL_ID = "";
+if (CLARITY_ID) { (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",CLARITY_ID); }
+if (PIXEL_ID) { !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js"); fbq("init", PIXEL_ID); fbq("track", "PageView"); }
+</script>
+</head><body>
 <title>Desmonta Ofertas</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="🔥 Mais de 4.700 ofertas no ar agora: Shopee, Mercado Livre, Amazon, Magalu e AliExpress. A gente desmonta o preço antes de você comprar.">
@@ -47,20 +53,39 @@ button{font-family:inherit}
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 .top-in{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:10px 8px}
 .brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);min-width:0}
-.gear{color:var(--green);flex:0 0 auto;animation:spin 9s linear infinite}
+.gear{color:var(--green);flex:0 0 auto}
 @keyframes spin{to{transform:rotate(360deg)}}
 .brand-name{font-family:var(--f-display);font-weight:900;font-stretch:120%;font-size:clamp(13px,3.9vw,20px);letter-spacing:.01em;line-height:1;white-space:nowrap}
 .brand-name b{color:var(--green);font-weight:900}
 .acts{display:flex;gap:8px;align-items:center;flex:0 0 auto}
 .icon-btn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;text-decoration:none;flex:0 0 auto}
 .icon-btn:hover{border-color:var(--muted)}
-.moon{color:#f4d27a;animation:moon 3.6s ease-in-out infinite}
-@keyframes moon{0%,100%{filter:drop-shadow(0 0 1px rgba(244,210,122,.35))}50%{filter:drop-shadow(0 0 6px rgba(244,210,122,.95))}}
-.bell{color:#f5c542;transform-origin:50% 8%;animation:bell 4s ease-in-out infinite}
-@keyframes bell{0%,62%,100%{transform:rotate(0)}66%{transform:rotate(16deg)}70%{transform:rotate(-14deg)}74%{transform:rotate(10deg)}78%{transform:rotate(-7deg)}82%{transform:rotate(3deg)}86%{transform:rotate(0)}}
-.fab svg{animation:fabspin 7s cubic-bezier(.45,0,.2,1) infinite}
-@keyframes fabspin{0%{transform:rotate(0)}45%,100%{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.moon,.bell,.fab svg{animation:none}}
+.moon{overflow:visible}
+.moon path{transition:fill .6s ease,stroke .6s ease}
+.moon circle{transition:opacity .6s ease}
+/* tema claro: lua escurinha; tema escuro: lua branquinha emitindo brilho, pulsando como a engrenagem do canal */
+.lua-btn[data-t="light"] .moon path{fill:#3b4252;stroke:#59627a}
+.lua-btn[data-t="light"] .moon circle{opacity:.12}
+.lua-btn{animation:luapulse 2.4s ease-out infinite}
+.lua-btn[data-t="dark"]{animation-name:luapulse2}
+.lua-btn[data-t="dark"] .moon{animation:luaglow 2.4s ease-in-out infinite}
+@keyframes luapulse{0%{box-shadow:0 0 0 0 rgba(59,66,82,.35)}70%{box-shadow:0 0 0 12px rgba(59,66,82,0)}100%{box-shadow:0 0 0 0 rgba(59,66,82,0)}}
+@keyframes luapulse2{0%{box-shadow:0 0 0 0 rgba(255,244,200,.6)}70%{box-shadow:0 0 0 12px rgba(255,244,200,0)}100%{box-shadow:0 0 0 0 rgba(255,244,200,0)}}
+@keyframes luaglow{0%,100%{filter:drop-shadow(0 0 2px rgba(255,246,210,.6))}50%{filter:drop-shadow(0 0 8px rgba(255,246,210,1))}}
+/* sino batendo de verdade: pancada, balanço que vai diminuindo, pausa curta, e de novo */
+.sino{position:relative;overflow:visible}
+.bell{transform-origin:50% 10%;animation:bell 1.8s ease-in-out infinite;overflow:visible;filter:drop-shadow(0 1px 1px rgba(120,80,0,.35))}
+@keyframes bell{0%{transform:rotate(0)}8%{transform:rotate(24deg)}18%{transform:rotate(-20deg)}28%{transform:rotate(15deg)}38%{transform:rotate(-10deg)}48%{transform:rotate(6deg)}58%{transform:rotate(-3deg)}66%,100%{transform:rotate(0)}}
+.bell .badalo{transform-box:view-box;transform-origin:12px 9px;animation:badalo 1.8s ease-in-out infinite}
+@keyframes badalo{0%{transform:translateX(0)}10%{transform:translateX(-2.4px)}20%{transform:translateX(2.2px)}30%{transform:translateX(-1.6px)}40%{transform:translateX(1.1px)}50%{transform:translateX(-.6px)}62%,100%{transform:translateX(0)}}
+.vib{position:absolute;top:10px;width:4px;height:9px;border:2px solid #e3b021;border-radius:50%;pointer-events:none;opacity:0;animation:vib 1.8s ease-out infinite}
+.vib.vl{left:7px;border-right-color:transparent;border-top-color:transparent;border-bottom-color:transparent}
+.vib.vr{right:7px;border-left-color:transparent;border-top-color:transparent;border-bottom-color:transparent}
+@keyframes vib{0%{opacity:0;transform:scale(.7)}8%{opacity:1;transform:scale(1.1)}22%{opacity:.2}28%{opacity:.9;transform:scale(1)}42%{opacity:.15}48%{opacity:.6}64%,100%{opacity:0;transform:scale(.8)}}
+/* engrenagens: voltas contínuas, leves, sem parar */
+.gear{animation:spin 6s linear infinite!important}
+.fab svg{animation:spin 6s linear infinite!important}
+@media (prefers-reduced-motion:reduce){.bell,.bell .badalo,.vib{animation-duration:3s}}
 .tabs{display:flex;gap:6px;padding-block:0 10px;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font:600 14px var(--f-body);cursor:pointer}
@@ -321,7 +346,7 @@ button.code:active{transform:scale(.97)}
 .code{font:700 14.5px var(--f-mono);letter-spacing:.05em;border:1.5px dashed var(--ink);border-radius:8px;padding:6px 10px}
 
 /* Botão flutuante do canal */
-.fab{position:fixed;right:calc(8px + env(safe-area-inset-right,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:45;width:44px;height:44px;opacity:.92;border-radius:50%;border:0;background:var(--green);color:var(--green-ink);display:grid;place-items:center;cursor:pointer}
+.fab{position:fixed;right:calc(8px + env(safe-area-inset-right,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:45;width:44px;height:44px;opacity:.92;border-radius:50%;border:0;background:var(--green);color:var(--green-ink);display:grid;place-items:center;cursor:pointer;animation:fabpulse 2.4s ease-out infinite}
 @keyframes fabpulse{0%{box-shadow:0 0 0 0 rgba(34,212,123,.55)}70%{box-shadow:0 0 0 14px rgba(34,212,123,0)}100%{box-shadow:0 0 0 0 rgba(34,212,123,0)}}
 .fab-dot{position:absolute;top:3px;right:3px;width:14px;height:14px;border-radius:50%;background:var(--red);border:2px solid var(--bg)}
 .fab.on .fab-dot{display:none}
@@ -353,8 +378,8 @@ button.code:active{transform:scale(.97)}
       <span class="brand-name">DESMONTA <b>OFERTAS</b></span>
     </a>
     <div class="acts">
-      <button class="icon-btn" id="themeBtn" type="button" aria-label="Trocar entre tema claro e escuro"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
-      <a class="icon-btn" href="#alerta" aria-label="Criar alerta de oferta"><svg class="bell" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></a>
+      <button class="icon-btn lua-btn" id="themeBtn" type="button" aria-label="Trocar entre tema claro e escuro"><svg class="moon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="lua" cx="38%" cy="40%" r="70%"><stop offset="0" stop-color="#fffdf2"/><stop offset=".6" stop-color="#f7efc9"/><stop offset="1" stop-color="#e8d899"/></radialGradient></defs><path fill="url(#lua)" stroke="#e3d08a" stroke-width=".8" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/><circle cx="9" cy="14" r="1.1" fill="#e6d79e" opacity=".7"/><circle cx="12.5" cy="17" r=".8" fill="#e6d79e" opacity=".6"/></svg></button>
+      <a class="icon-btn sino" href="#alerta" aria-label="Criar alerta de oferta"><svg class="bell" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ouro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset=".45" stop-color="#e3b021"/><stop offset="1" stop-color="#a87400"/></linearGradient></defs><circle cx="12" cy="2.6" r="1.4" fill="#c8960f"/><path fill="url(#ouro)" stroke="#9a6b00" stroke-width=".7" d="M6 9a6 6 0 1 1 12 0c0 6.5 3 8.5 3 8.5H3s3-2 3-8.5z"/><rect x="2.6" y="17" width="18.8" height="1.8" rx=".9" fill="#c8960f"/><circle class="badalo" cx="12" cy="20.6" r="1.9" fill="#b88600"/></svg><span class="vib vl" aria-hidden="true"></span><span class="vib vr" aria-hidden="true"></span></a>
     </div>
   </div>
   <div class="wrap tabs" role="tablist" aria-label="Tipos de oferta">
@@ -650,8 +675,8 @@ const STORE = {sp:"Shopee", ml:"Mercado Livre", az:"Amazon", mg:"Magalu", ae:"Al
 const FLAGS = {F:"Frete grátis", L:"Full", M:"Mais vendido", D:"Oferta do dia", R:"Relâmpago", S:"Sem juros", P:"Vocês pediram"};
 const HELP = {btu:"Quantos BTU eu preciso?", pb:"Quantas cargas faz?", pc:"Minha fonte aguenta?", cabe:"Cabe na minha casa?", tv:"Que tamanho eu preciso?", cap:"Qual capacidade pra minha casa?", vista:"Parcelar ou pagar no Pix?"};
 const TABS = {
-  alta: {t:"Em alta", s:"Os mais vendidos e as ofertas do dia agora, com os maiores descontos primeiro."},
-  recentes: {t:"Recentes", s:"As ofertas mais novas primeiro."},
+  alta: {t:"Em alta", s:"Sucesso de vendas neste instante. Pra você comparar Shopee, Mercado Livre, Amazon, AliExpress e Magalu, lado a lado."},
+  recentes: {t:"Recentes", s:"As novidades que acabaram de chegar, estão vendendo muito e com promoção boa."},
   pres50: {t:"🎁 Presentes até R$ 50", s:"Amigo secreto e lembrancinha: ofertas com desconto de R$ 15 a R$ 50, as mais vendidas primeiro."},
   pres100: {t:"🎁 Presentes até R$ 100", s:"Presente caprichado sem estourar o orçamento: ofertas com desconto de R$ 50,01 a R$ 100, as mais vendidas primeiro."},
   cair: {t:"Preço prestes a cair", s:"Ainda sem desconto forte. Nas datas de promoção (tipo o 12.12) esses costumam baixar: cria o alerta que a gente avisa."}
@@ -699,9 +724,46 @@ function matches(it) {
 }
 
 function listFor(tab) {
-  if (tab === "cair") return DATA.radar.slice();
+  if (tab === "cair") {
+    const dia0 = Math.floor((Date.now() - 108e5) / 864e5);
+    const re = /iphone|playstation 5|ps5|m[aá]quina de lavar|lava e seca|xbox series|geladeira|notebook gamer|pc gamer|rob[oô] aspirador|smart tv 65|galaxy s2/i;
+    const ja = new Set(DATA.radar.map(r => r.u));
+    let caros = DATA.items.filter(it => it.s !== "az" && it.p >= 1500 && re.test(it.t) && !ja.has(it.u)).sort((a, b) => b.n - a.n);
+    const k = caros.length ? (dia0 * 5) % caros.length : 0;
+    caros = caros.slice(k).concat(caros.slice(0, k)).slice(0, 10).map(it => { const a = Math.round(it.p * 0.87 / 10) * 10 - 1; return Object.assign({}, it, {alvo: a, v: `Item de peso: em datas como o 12.12 ele costuma baixar. Abaixo de ${brl(a)} vale o carrinho.`}); });
+    const rad = DATA.radar.slice(), out = [];
+    while (caros.length || rad.length) { if (caros.length) out.push(caros.shift()); if (rad.length) out.push(rad.shift()); }
+    return out;
+  }
   const items = DATA.items.slice();
-  if (tab === "recentes") return items.sort((a, b) => b.n - a.n);
+  const maxN = items.reduce((m, it) => Math.max(m, it.n || 0), 0);
+  const sv = it => { const t = String(it.sold || ""); const m = t.match(/([\d.,]+)/); let n = m ? parseFloat(m[1].replace(/\./g, "").replace(",", ".")) : 0; if (/mi\b|mi\+/i.test(t)) n *= 1e6; else if (/mil/i.test(t)) n *= 1000; const f = it.f || ""; if (!n) n = f.includes("M") ? 5000 : f.includes("D") || f.includes("R") ? 2500 : 0; return n + (it.off || 0); };
+  const dia = Math.floor((Date.now() - 108e5) / 864e5);
+  const roda = (arr, k) => arr.length ? arr.slice(k % arr.length).concat(arr.slice(0, k % arr.length)) : arr;
+  if (tab === "recentes") {
+    const novo = items.filter(it => it.n >= maxN - 250 && !(it.f || "").includes("P"));
+    const fila = st => novo.filter(it => st.includes(it.s)).sort((a, b) => sv(b) - sv(a));
+    const filas = [fila(["sp"]), fila(["ml"]), fila(["mg", "ae", "az"])], ordem = [0, 1, 0, 1, 2], out = [];
+    for (let i = 0; filas.some(f => f.length); i++) { const f = filas[ordem[i % ordem.length]]; if (f.length) out.push(f.shift()); }
+    const ids = new Set(out);
+    return out.concat(items.filter(it => !ids.has(it)).sort((a, b) => b.n - a.n));
+  }
+  if (tab === "alta") {
+    const rec = items.filter(it => it.n >= maxN - 700 && !(it.f || "").includes("P"));
+    const sp = rec.filter(it => it.s === "sp").sort((a, b) => sv(b) - sv(a));
+    const ml = rec.filter(it => it.s === "ml").sort((a, b) => sv(b) - sv(a));
+    const ae = rec.filter(it => it.s === "ae").sort((a, b) => sv(b) - sv(a));
+    const mg = rec.filter(it => it.s === "mg" && it.sp != null).sort((a, b) => sv(b) - sv(a));
+    const az = roda(items.filter(it => it.s === "az").sort((a, b) => b.n - a.n).slice(0, 40), dia);
+    const caro = roda(items.filter(it => it.p >= 1500 && (it.off || 0) >= 10 && it.s !== "az").sort((a, b) => b.n - a.n).slice(0, 60), dia * 3);
+    const out = [], usados = new Set();
+    const tira = arr => { while (arr.length) { const x = arr.shift(); if (!usados.has(x)) { usados.add(x); return x; } } return null; };
+    const ordem = ["sp", "ml", "ae", "mg", "az", "caro", "sp", "ml"];
+    const filas = {sp, ml, ae, mg, az, caro};
+    for (let i = 0; out.length < 400 && Object.values(filas).some(f => f.length); i++) { const x = tira(filas[ordem[i % ordem.length]]); if (x) out.push(x); }
+    const resto = items.filter(it => !usados.has(it)).sort((a, b) => sv(b) - sv(a));
+    return out.concat(resto);
+  }
   if (tab === "pres50" || tab === "pres100") {
     const lo = tab === "pres50" ? 15 : 50.01, hi = tab === "pres50" ? 50 : 100;
     const okCat = /^(beleza|games|brinquedos|casa|natal|moda|audio|celulares|informatica|esporte|eletro|moveis)$/;
@@ -757,7 +819,7 @@ function card(it) {
 }
 
 function photo(it) {
-  if (it.sp == null && it.im) return `<img class="img" src="${esc(it.im)}" alt="${esc(it.t)}" loading="lazy" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:contain;background:#fff">`;
+  if (it.sp == null && it.im) return `<img class="img" src="${esc(it.im)}" alt="${esc(it.t)}" loading="lazy" referrerpolicy="no-referrer" onerror="var c=this.closest('.card');if(c)c.remove()" style="width:100%;height:100%;object-fit:contain;background:#fff">`;
   if (it.sp == null) return ICON_BOX;
   const col = it.ix % 12, row = Math.floor(it.ix / 12);
   return `<span class="img" role="img" aria-label="${esc(it.t)}" style="background-image:url(img/${it.sp}.webp);background-position:${(col / 11 * 100).toFixed(3)}% ${(row / 4 * 100).toFixed(3)}%"></span>`;
@@ -1122,7 +1184,9 @@ $("sheetNo").addEventListener("click", () => { $("sheet").hidden = true; });
 $("q").addEventListener("input", e => { state.q = e.target.value; state.shown = 1; if (state.tab === "cair" && state.q) setTab("alta"); else render(); });
 $("clearQ").addEventListener("click", () => { state.q = ""; $("q").value = ""; render(); $("q").focus(); });
 $("moreBtn").addEventListener("click", () => { state.shown += 1; render(); });
-$("themeBtn").addEventListener("click", () => applyTheme(currentTheme() === "dark" ? "light" : "dark"));
+function marcaLua() { $("themeBtn").dataset.t = currentTheme(); }
+$("themeBtn").addEventListener("click", () => { applyTheme(currentTheme() === "dark" ? "light" : "dark"); marcaLua(); });
+marcaLua();
 
 ["bLarg","bComp","bPes","bEle","bSol"].forEach(id => $(id).addEventListener("input", calcBTU));
 ["pCap","pCel"].forEach(id => $(id).addEventListener("input", calcPB));
