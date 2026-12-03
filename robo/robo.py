@@ -6,6 +6,8 @@
 #   novos_ml.txt  categoria|titulo|preco|preco_antigo|flags|imagem_mlstatic|codigo_meli.la
 #   novos_ped.txt mesmo formato do novos_sp.txt: produtos que o pessoal pediu (ganham a marca P e saem no post)
 #   novos_az.txt  categoria|titulo|ASIN|id_imagem_amazon (sem preço: a Amazon só permite preço vindo da API oficial)
+#   novos_mg.txt  categoria|titulo|preco_pix|preco_cheio|flags|imagem (url mlcdn com {w}x{h})|caminho depois de https://www.magazinevoce.com.br/
+#   novos_ae.txt  categoria|titulo|preco|preco_antigo|vendidos|imagem (url completa)|codigo depois de https://s.click.aliexpress.com/e/
 # Saída na PASTA: ofertas.json, index.html e img/fNN.webp novos (lista impressa no fim).
 import json, os, re, sys, random, unicodedata, datetime, subprocess
 from concurrent.futures import ThreadPoolExecutor
@@ -132,6 +134,29 @@ for f in lines('novos_az.txt'):
     it = {'s': 'az', 't': clean(t), 'p': 0, 'off': 0, 'c': c, 'f': 'M', 'np': 1, 'u': 'https://www.amazon.com.br/dp/%s?tag=desmontatech-20' % asin}
     add(it, img if img.startswith('http') else 'https://m.media-amazon.com/images/I/%s._AC_SL300_.jpg' % img)
 
+for f in lines('novos_mg.txt'):
+    if len(f) != 7:
+        continue
+    c, t, p, o, fl, img, u = f
+    p, o = float(p), float(o or 0)
+    off = round((1 - p / o) * 100) if o > p else 0
+    it = {'s': 'mg', 't': clean(t), 'p': p, 'off': off, 'c': c, 'f': fl, 'u': 'https://www.magazinevoce.com.br/' + u.lstrip('/')}
+    if off: it['o'] = o
+    # o CDN do Magalu bloqueia download fora do navegador: se a foto não baixar, o card usa a foto direto do Magalu (campo im)
+    it['im'] = 'https://a-static.mlcdn.com.br/300x300/' + img.split('{w}x{h}/')[-1].replace('https://a-static.mlcdn.com.br/300x300/', '')
+    add(it, it['im'])
+
+for f in lines('novos_ae.txt'):
+    if len(f) != 7:
+        continue
+    c, t, p, o, sold, img, u = f
+    p, o = float(p), float(o or 0)
+    off = round((1 - p / o) * 100) if o > p else 0
+    it = {'s': 'ae', 't': clean(t), 'p': p, 'off': off, 'c': c, 'f': '', 'u': 'https://s.click.aliexpress.com/e/' + u}
+    if off: it['o'] = o
+    if sold and sold != '0': it['sold'] = sold
+    add(it, img if img.startswith('http') else 'https:' + img)
+
 # fotos em sprites 12 x 5 de 120 px, continuando a numeração
 os.makedirs(os.path.join(D, 'dl'), exist_ok=True)
 os.makedirs(os.path.join(D, 'img'), exist_ok=True)
@@ -163,6 +188,7 @@ def flush():
 ok = []
 for (it, _), im in zip(novos, imgs):
     if im is None:
+        if it.get('im'): ok.append(it)
         continue
     if sheet is None:
         sheet = Image.new('RGB', (1440, 600), 'white')
@@ -199,7 +225,7 @@ def _vend(i):
     m = re.match(r'(\d+)(mil|mi)?', i.get('sold') or '')
     return 0 if not m else int(m.group(1)) * (1000000 if m.group(2) == 'mi' else 1000 if m.group(2) else 1)
 fora = set()
-for loja in ('sp', 'ml', 'az'):
+for loja in ('sp', 'ml', 'az', 'mg', 'ae'):
     L = sorted([i for i in items if i['s'] == loja], key=lambda x: x['p'])
     T = [_toks(x['t']) for x in L]
     for a in range(len(L)):
@@ -244,8 +270,11 @@ def alvo_for(p):
     return round(a, 2)
 live = {i['u']: i for i in items}
 radar = []
-for r0 in DATA.get('radar', []):
-    if r0['u'] in live and len(radar) < 40:
+# o radar troca todo dia (pedido do Neto em 02/12/2026): só uns 12 da rodada anterior ficam, no fim da fila; o resto é novo
+prev = [r0 for r0 in DATA.get('radar', []) if r0['u'] in live]
+random.shuffle(prev)
+for r0 in prev[:12]:
+    if True:
         r = dict(live[r0['u']]); a = alvo_for(r['p']); r['alvo'] = a; r['v'] = random.choice(VERD).format(a=brl(a), p=brl(r['p'])); radar.append(r)
 used = {r['u'] for r in radar}
 pool = [i for i in items if (i.get('off') or 0) <= 12 and i['p'] >= 60 and i.get('sp') and i['u'] not in used]
@@ -255,6 +284,7 @@ for i in pool:
     r = dict(i); a = alvo_for(r['p']); r['alvo'] = a; r['v'] = random.choice(VERD).format(a=brl(a), p=brl(r['p'])); radar.append(r)
 
 DATA['items'] = items
+kk = min(12, len(prev)); radar = radar[kk:] + radar[:kk]  # os novos primeiro
 DATA['radar'] = radar
 # cupons do dia coletados na rodada (cupons.json na PASTA); sem arquivo, ficam os de antes
 if os.path.exists(os.path.join(D, 'cupons.json')):
@@ -267,7 +297,8 @@ tot_txt = '{:,}'.format((len(items) // 100) * 100).replace(',', '.')  # vai pra 
 open(os.path.join(D, 'index.html'), 'w', encoding='utf-8').write(tpl.replace('__DATA__', js).replace('__TOTAL__', tot_txt))
 ml = sum(1 for i in items if i['s'] == 'ml')
 az = sum(1 for i in items if i['s'] == 'az')
-print('NOVAS', len(ok), '| TOTAL', len(items), '| SHOPEE', len(items) - ml - az, '| ML', ml, '| AMAZON', az, '| RADAR', len(radar))
+mg = sum(1 for i in items if i['s'] == 'mg'); ae = sum(1 for i in items if i['s'] == 'ae')
+print('NOVAS', len(ok), '| TOTAL', len(items), '| SHOPEE', len(items) - ml - az - mg - ae, '| ML', ml, '| AMAZON', az, '| MAGALU', mg, '| ALIEXPRESS', ae, '| RADAR', len(radar))
 print('SPRITES_NOVOS', ' '.join(sheets))
 dup = len(items) - len({key(i['t']) for i in items})
 print('DUPLICADOS', dup)
@@ -343,7 +374,7 @@ def cup_de(i):
         if c['s'] == i['s'] and i['c'] in (c.get('cats') or []):
             return c
     return None
-LOJA = {'ml': 'Mercado Livre', 'sp': 'Shopee', 'az': 'Amazon'}
+LOJA = {'ml': 'Mercado Livre', 'sp': 'Shopee', 'az': 'Amazon', 'mg': 'Magalu', 'ae': 'AliExpress'}
 zap = ['🔥 DESMONTEI OS PREÇOS DE HOJE 🔥', '']
 for i in pick:
     cp = cup_de(i)
@@ -365,7 +396,7 @@ if CUPS:
     for c in CUPS[:6]:
         zap += [f"{' / '.join(c['codes'])} → {c['nome'][:1].lower() + c['nome'][1:]} ({LOJA.get(c['s'], '')})"]
     zap += ['']
-zap += [f'👉 Mais de {total:,} ofertas no link da bio. Achou uma boa? Coloca no carrinho pra não perder!'.replace(',', '.'), '', '🤖 Seleção montada com ajuda de IA']
+zap += [f'👉 Mais de {total:,} ofertas de Shopee, Mercado Livre, Amazon, Magalu e AliExpress no link da bio. Achou uma boa? Coloca no carrinho pra não perder!'.replace(',', '.'), '', '🤖 Seleção montada com ajuda de IA']
 open(os.path.join(D, 'ofertas.json'), 'w', encoding='utf-8').write(json.dumps(DATA, ensure_ascii=False, separators=(',', ':')))
 open(os.path.join(D, 'story.txt'), 'w', encoding='utf-8').write('\n'.join(story))
 open(os.path.join(D, 'canal.txt'), 'w', encoding='utf-8').write('\n'.join(zap))

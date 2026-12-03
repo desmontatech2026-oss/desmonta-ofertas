@@ -28,7 +28,7 @@ Regra de ouro: o catálogo só cresce. O robô nunca tira oferta do site; só so
    - numa aba em https://www.magazinevoce.com.br/magazinedesmontatech/ buscar por fetch as páginas `/magazinedesmontatech/selecao/ofertasdodia/?sortOrientation=desc&sortType=soldQuantity` e `/magazinedesmontatech/busca/<palavra+com+mais>/?sortOrientation=desc&sortType=soldQuantity` (use as palavras do Mercado Livre do plano) e ler o JSON do `<script id="__NEXT_DATA__">` em `props.pageProps.data.search.products`;
    - preço: `price.price` é o "de", `price.bestPrice` é o do Pix (o que vai no card), `price.fullPrice` é o parcelado. Pegar só disponível, nota 4,5+, 50+ avaliações (300+ se o vendedor não for 1p) e "por" até 80% do "de" (desconto de 20%+); uns 2 por palavra e uns 8 das ofertas do dia. Fazer a busca dentro de um `(async()=>{...})()` e consultar o resultado depois, porque a chamada tem limite de 45 s;
    - o link de afiliado é o próprio endereço da loja: `https://www.magazinevoce.com.br/magazinedesmontatech/<qualquer-slug>/p/<codigo>/<a>/<b>/` (o slug pode ser o nome do produto simplificado);
-   - gravar `PASTA/novos_mg.txt`: `categoria|titulo|preco_pix|preco_de||x/<loja>/<sku>/<arquivo da foto>|magazinedesmontatech/<slug>/p/<codigo>/<a>/<b>/`. O CDN do Magalu bloqueia download fora do navegador, então o card usa a foto direto do Magalu (campo `im`), sem folha de sprite;
+   - gravar `PASTA/novos_mg.txt`: `categoria|titulo|preco_pix|preco_de||<slug-real-da-foto>/<loja>/<sku>/<arquivo da foto>|magazinedesmontatech/<slug>/p/<codigo>/<a>/<b>/`. O CDN do Magalu bloqueia download fora do navegador, então o card usa a foto direto do Magalu (campo `im`), sem folha de sprite. FOTO: guardar o caminho da foto EXATAMENTE como vem depois de `{w}x{h}/` (com o slug verdadeiro, nunca trocar por "x/": com "x/" o Magalu devolve erro e o card fica sem foto). Conferir no navegador que a foto abre antes de gravar (pedido do Neto em 02/12: oferta nunca pode ficar sem foto);
    - cupons do Magalu: página https://especiais.magazineluiza.com.br/magazinevoce/cupons/ (os códigos estão nas imagens: baixar as imagens `assets/mvc/*.png` e olhar). Entram no cupons.json com "s":"mg" e "u":"https://www.magazinevoce.com.br/magazinedesmontatech/". Um uso por CPF.
 5h. ALIEXPRESS (Portais de Afiliados, liberado pelo Neto em 29/11/2026; já logado no Chrome):
    - numa aba em https://portals.aliexpress.com/affiportals/web/ad_center.htm, buscar por fetch `/material/productRecommend.do?requireCouponCode=&freeShipping=&shipTo=BR&currency=BRL&language=pt&pageSize=40&pageNum=N&type=1` (páginas 1 a 4; `data.results`);
@@ -37,6 +37,7 @@ Regra de ouro: o catálogo só cresce. O robô nunca tira oferta do site; só so
    - qualquer página do AliExpress vira link de afiliado com `/tools/linkGenerate/generatePromotionLink.htm?trackId=default&targetUrl=<url codificada>` (a home já está em https://s.click.aliexpress.com/e/_c3PCzjHT);
    - gravar `PASTA/novos_ae.txt`: `categoria|titulo|preco|preco_de|vendidos|url da foto|codigo depois de https://s.click.aliexpress.com/e/`;
    - cupons: o "Centro de Códigos" do portal ainda está vazio pra conta nova; códigos do AliExpress que aparecem nos grupos (ex.: BLACKAE4 no Morcegão Promos, "+ Moedas no APP") entram com "s":"ae" e o link da home acima.
+5i. OFERTAS GRANDES (toda rodada; pedido do Neto em 02/12/2026: "tem que ter coisa cara, comissão gorda"): além das palavras do plano, buscar no Mercado Livre (e no Magalu, passo 5g) 8 a 12 produtos caros com desconto de 10%+ e nota boa, girando a lista a cada rodada: iphone, playstation 5, xbox series, celular xiaomi lançamento (redmi note / xiaomi 15), samsung galaxy s, pc gamer pronto (kit pc completo), notebook gamer, robô aspirador, smart tv 65, geladeira inverter, ar condicionado inverter, apple watch, airpods, ipad. Só loja oficial ou vendedor MercadoLíder, produto novo (nunca usado/recondicionado). Vão no novos_ml.txt/novos_mg.txt com a categoria certa; o site já põe um caro a cada 8 ofertas em "Em alta".
 5c. Cupons do dia e relâmpago (toda rodada; ficam logo abaixo da Black Friday no site):
    - Mercado Livre: abrir https://www.mercadolivre.com.br/cupons/filter?most_used=true e ler os cupons (nome, % ou R$ OFF, compra mínima, limite, vencimento, "Está esgotando!"). Não ler nem mostrar dados da conta (endereço etc.).
    - Shopee: abrir https://shopee.com.br/m/cupom-de-desconto e ler os cupons gerais e de categoria (nome, desconto, compra mínima).
@@ -88,6 +89,10 @@ Regra de ouro: o catálogo só cresce. O robô nunca tira oferta do site; só so
     - depois o texto de `story.txt`, revisado: nomes de produto curtos e naturais (3 a 6 palavras), sem link;
     - depois o texto de `canal.txt`, com os mesmos nomes.
 
+## PENDENTE PARA A RODADA DE 02/12/2026 (uma vez só; depois apagar este bloco)
+- O site mudou em 02/12 sem o Chrome ligado: no passo 7b, mandar pro GitHub, além de index.html e ofertas.json, os arquivos robo/robo.py, robo/template.txt e robo/COMO-FUNCIONA.md (pasta .../upload/main/robo).
+- Fazer o passo 5i (ofertas grandes) caprichado nesta rodada: o Neto quer ver iPhone, PS5, Xiaomi, PC pronto e robô aspirador no site.
+
 ## Visual do site (pedido do Neto em 01/12/2026; manter assim)
 - Topo: só as abas "Em alta", "Recentes" e "Preço prestes a cair". Título "Desmontamos o preço antes de você comprar." com o efeito de partir no meio em verde.
 - Cronômetro sem texto embaixo; calendário de datas do ano todo (lista EVENTOS).
@@ -96,7 +101,10 @@ Regra de ouro: o catálogo só cresce. O robô nunca tira oferta do site; só so
 - Sem a barrinha "Imperdível/Muito boa/Boa" nos cards. Filtros pequenos "🚚 Frete grátis" e "🇧🇷 Envio do Brasil" no canto do título.
 - Tira-dúvidas: Ar-condicionado, Cabe na sua casa?, Capacidade certa e Tamanho da TV primeiro. "Dúvidas frequentes" fica embaixo do "Conta pra gente".
 - Lua amarela brilhando, sino amarelo balançando (leva pro alerta) e engrenagem do canal girando devagar.
-- Análise de visitas: o Neto quer só coisa gratuita (Microsoft Clarity). Falta ele criar o projeto e passar o código; não criar conta.
+- Ordem das abas (02/12/2026): "Em alta" = o que mais vende entre as ofertas das últimas rodadas, Shopee e Mercado Livre intercalados, com um produto caro a cada 8 e Magalu/AliExpress no meio; muda sozinha a cada rodada. "Recentes" = as novidades da última rodada, as que mais vendem primeiro. "Preço prestes a cair" = o robo.py troca o radar todo dia (só 12 da rodada anterior ficam, no fim).
+- Sino dourado de igreja batendo (pancada + balanço que diminui) com duas marquinhas de vibração coladas nele. Lua: escurinha no tema claro; branquinha, brilhando e pulsando no tema escuro; sem giro ao clicar. As duas engrenagens (título e botão do canal) dão voltas contínuas e leves (6 s por volta); a do canal também pulsa.
+- "Em alta": texto "Sucesso de vendas neste instante. Pra você comparar Shopee, Mercado Livre, Amazon, AliExpress e Magalu, lado a lado." e as 5 lojas intercaladas. "Preço prestes a cair" começa mesclando produtos caros (PS5, iPhone, máquina de lavar...).
+- Análise de visitas: o template já tem as variáveis CLARITY_ID e PIXEL_ID no fim do <head>. Quando o Neto mandar o código do projeto do Microsoft Clarity e o ID do Pixel da Meta, é só colar lá (grátis). Não criar conta por ele.
 
 ## Regras
 - Só links de afiliado nos produtos: meli.la, s.shopee.com.br, amazon.com.br/dp/...?tag=desmontatech-20, www.magazinevoce.com.br/magazinedesmontatech/... e s.click.aliexpress.com/e/....
