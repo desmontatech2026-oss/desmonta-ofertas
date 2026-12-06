@@ -1142,6 +1142,8 @@ function showSheet() {
 /* Eventos */
 document.addEventListener("click", e => {
   const cp = e.target.closest("[data-copy]"); if (cp) { copyFrom($(cp.dataset.copy), "Cupom copiado. Cola no carrinho."); return; }
+  const bx = e.target.closest("a.buy, a.ph-go, a.btn.sm, a.share, a.share-row");
+  if (bx) { try { const cd = bx.closest(".card, .cup"); const loja = cd ? ((cd.querySelector(".store, .cup-store") || {}).textContent || "").trim() : ""; const nome = cd ? ((cd.querySelector(".ttl, .cup-min") || {}).textContent || "").trim().slice(0, 60) : ""; const tipo = bx.matches("a.share, a.share-row") ? "compartilhar" : bx.closest(".cup") ? "cupom" : "oferta"; const aba = state.tab; if (window.clarity) { clarity("event", "clique_" + tipo); clarity("event", "clique_" + tipo + "_" + loja.replace(/\s+/g, "_").toLowerCase()); clarity("set", "ultima_loja", loja); } if (window.fbq) fbq("trackCustom", "Clique" + tipo[0].toUpperCase() + tipo.slice(1), {loja, produto: nome, aba}); } catch (er) {} }
   const tab = e.target.closest(".tab"); if (tab) { setTab(tab.dataset.tab); return; }
   const tg = e.target.closest(".tg"); if (tg) { const k = tg.dataset.tg; state[k] = !state[k]; tg.setAttribute("aria-pressed", String(state[k])); state.shown = 1; render(); return; }
   const chip = e.target.closest("#chips .chip"); if (chip) { setCat(chip.dataset.cat); return; }
