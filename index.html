@@ -230,6 +230,7 @@ h2{font-family:var(--f-display);font-weight:800;font-stretch:110%;font-size:clam
 .warn{margin:0;font-size:11px;color:var(--muted);line-height:1.35}
 .more{justify-self:center;min-width:220px}
 #espMore{display:block;margin:14px auto 0}
+#pedMore{display:block;margin:14px auto 0}
 .empty{margin:0;padding:18px;border:1px dashed var(--line);border-radius:var(--r);color:var(--muted);display:grid;gap:10px}
 .empty b{color:var(--ink)}
 .out{display:flex;flex-wrap:wrap;gap:8px}
@@ -447,6 +448,7 @@ button.code:active{transform:scale(.97)}
     <div class="sec-head pedh"><h2 id="h-ped">🙋 Vocês pediram, a gente achou</h2><p class="count" id="pedCount"></p></div>
     <p class="sub pedh">Pediu no "Conta pra gente"? A gente garimpa o mesmo produto no menor preço, com o melhor cupom, e coloca aqui.</p>
     <div class="rel pedh" id="pedList"></div>
+    <button class="btn ghost more" id="pedMore" type="button" hidden>Ver mais pedidos atendidos</button>
   </section>
 
   <section class="sec" id="duvidas" aria-labelledby="h-duvidas">
@@ -907,11 +909,18 @@ function tipCard(i) { return `<aside class="tipcard">${COIN}<div><span class="ti
 
 function renderRel() { /* faixa de ofertas relâmpago removida do site (pedido do Neto, 08/12/2026) */ }
 function renderPed() {
-  const ped = DATA.items.filter(it => (it.f || "").includes("P")).sort((a, b) => b.n - a.n).slice(0, 12);
+  const ped = DATA.items.filter(it => (it.f || "").includes("P")).sort((a, b) => b.n - a.n);
+  PEDST.list = ped; PEDST.shown = 1;
   $("pedCount").textContent = ped.length ? ped.length + " atendidos" : "";
-  $("pedList").innerHTML = ped.map(card).join("");
-  guardPhotos($("pedList"));
   document.querySelectorAll(".pedh").forEach(e => { e.hidden = !ped.length; });
+  pedDraw();
+}
+const PEDST = {list: [], shown: 1};
+function pedDraw() {
+  const B = 4;
+  $("pedList").innerHTML = PEDST.list.slice(0, PEDST.shown * B).map(card).join("");
+  $("pedMore").hidden = PEDST.list.length <= PEDST.shown * B;
+  guardPhotos($("pedList"));
 }
 /* Entrega de Natal: datas que a própria loja divulga (o robô atualiza em toda rodada até 24/12). Sem data oficial: "Confira a data prevista no anúncio". */
 const ENTREGA_NATAL = (DATA.natal && DATA.natal.length) ? DATA.natal : [
@@ -1245,6 +1254,7 @@ $("q").addEventListener("input", e => { state.q = e.target.value; state.shown = 
 $("clearQ").addEventListener("click", () => { state.q = ""; $("q").value = ""; render(); $("q").focus(); });
 $("moreBtn").addEventListener("click", () => { state.shown += 1; render(); });
 $("espMore").addEventListener("click", () => { ESPST.shown += 1; espDraw(); });
+$("pedMore").addEventListener("click", () => { PEDST.shown += 1; pedDraw(); });
 function marcaLua() { $("themeBtn").dataset.t = currentTheme(); }
 $("themeBtn").addEventListener("click", () => { applyTheme(currentTheme() === "dark" ? "light" : "dark"); marcaLua(); });
 marcaLua();
