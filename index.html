@@ -716,6 +716,8 @@ const GPUS = [["RTX 3050 6 GB",300,"Não precisa de cabo extra"],["RTX 3060 12 G
 /* Origem da visita (pedido do Neto em 08/12/2026): link com ?utm_source=youtube&utm_campaign=tema marca de onde veio quem clicou. Vai pro Clarity e pro Pixel junto com cada clique. */
 const ORIGEM = (() => { try { const q = new URLSearchParams(location.search); const o = (q.get("utm_source") || q.get("origem") || "").slice(0, 30).replace(/[^\w.-]/g, ""); if (o) sessionStorage.setItem("origem", o); return sessionStorage.getItem("origem") || "direto"; } catch (e) { return "direto"; } })();
 setTimeout(() => { try { if (window.clarity) clarity("set", "origem", ORIGEM); if (window.fbq) fbq("trackCustom", "Origem", {origem: ORIGEM}); } catch (e) {} }, 2500);
+const FRESH_N = Math.max(...DATA.items.map(i => i.n || 0)) - 600;
+const isOld = it => (it.n || 0) < FRESH_N;
 const state = {tab:"alta", cat:"todas", q:"", shown:1, fg:false, br:false};
 const NATAL = /natal|natalin|papai noel|pisca|pres[eé]pio|guirlanda|panet+one|chocottone|amigo secreto|fest[aã]o/i;
 const GAME = /\b(ps5|ps4|playstation|xbox|nintendo|gamer|gta|dualsense|dualshock|joystick|console|gamepad|headset)\b/i;
@@ -832,7 +834,7 @@ function card(it) {
     </div>
     <div class="cb">
       <h3 class="ttl" title="${esc(it.t)}"><a class="buy" href="${safeU(it.u)}" target="_blank" rel="noopener sponsored">${esc(it.t)}</a></h3>
-      ${az ? `<div class="pr"><small>🏆 Top mais vendidos da Amazon</small><strong class="now az">Preço escondido 👀</strong><small>Toca e descobre o preço de hoje</small></div>` : `<div class="pr">${it.o ? `<s>${brl(it.o)}</s>` : ""}${it.from ? "<small>a partir de</small>" : ""}<strong>${brl(it.p)}</strong>${it.s === "mg" ? "<small>no Pix, sem cupom</small>" : ""}</div>
+      ${az ? `<div class="pr"><small>🏆 Top mais vendidos da Amazon</small><strong class="now az">Preço escondido 👀</strong><small>Toca e descobre o preço de hoje</small></div>` : `<div class="pr">${it.o ? `<s>${brl(it.o)}</s>` : ""}${it.from ? "<small>a partir de</small>" : ""}<strong>${brl(it.p)}</strong>${isOld(it) && it.s !== "az" ? "<small>preço pode ter mudado, confira na loja</small>" : ""}${it.s === "mg" ? "<small>no Pix, sem cupom</small>" : ""}</div>
       ${bars}`}
       ${flags ? `<div class="flags">${flags}</div>` : ""}
       ${it.un ? `<p class="unit">${esc(it.un)}</p>` : ""}
@@ -983,7 +985,8 @@ function render() {
   const B = blk();
   $("feedTitle").textContent = conf.t;
   $("feedSub").textContent = conf.s;
-  const all = listFor(state.tab).filter(matches);
+  let all = listFor(state.tab).filter(matches);
+  if (!state.q && state.tab !== "cair") all = all.filter(it => !isOld(it)).concat(all.filter(isOld));
   const page = all.slice(0, state.shown * B);
   $("feedCount").textContent = all.length + (state.tab === "cair" ? " no radar" : all.length === 1 ? " oferta" : " ofertas");
   if (!all.length) {
