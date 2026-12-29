@@ -375,12 +375,51 @@ button.code:active{transform:scale(.97)}
 #fbCrit .field>label{display:block;margin-bottom:10px}
 #fbCrit .seg{display:flex;flex-wrap:wrap;gap:10px;margin:0}
 #fbCrit .field small{display:block;margin-top:10px;line-height:1.45;opacity:.75;font-size:.85em}
+
+/* identidade azul + carrinho turbo (29/12/2026). Verde continua em preço e botão de comprar. */
+:root{--blue:#4C9BFF;--blue-strong:#1062E0}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--blue:#0B55C9}}
+:root[data-theme="light"]{--blue:#0B55C9}
+.turbo{flex:0 0 auto;overflow:visible}
+.turbo .carro{animation:tcarro .36s ease-in-out infinite alternate}
+.turbo .roda{transform-box:fill-box;transform-origin:center;animation:spin .55s linear infinite}
+.turbo .fogo{transform-box:fill-box;transform-origin:100% 50%;animation:tfogo .18s ease-in-out infinite alternate}
+.turbo .f2{animation-duration:.23s;animation-delay:-.1s}
+.turbo .vento path{stroke-dasharray:7 9;animation:tvento .5s linear infinite;opacity:.75}
+.turbo .vento path:nth-child(2){animation-delay:-.2s}
+.turbo .vento path:nth-child(3){animation-delay:-.35s}
+@keyframes tcarro{to{transform:translate(.8px,-1px) rotate(-.8deg)}}
+@keyframes tfogo{from{transform:scale(.72,.9);opacity:.85}to{transform:scale(1.12,1.08);opacity:1}}
+@keyframes tvento{from{stroke-dashoffset:-16}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.turbo .carro,.turbo .vento path{animation:none}.turbo .roda{animation-duration:3s}.turbo .fogo{animation-duration:1.2s}}
+@media (max-width:520px){.brand-name{font-size:3.5vw}.brand{gap:7px}}
+@media (max-width:380px){.turbo{width:44px;height:27px}.brand{gap:5px}.brand-name{font-size:3.25vw;font-stretch:110%}}
+.brand-name b{color:var(--blue)}
+.top{border-bottom:2px solid transparent;border-image:linear-gradient(90deg,var(--blue-strong),#5AD7FF,var(--blue-strong)) 1}
+.tab[aria-selected="true"]{background:var(--blue-strong);color:#fff;border-color:var(--blue-strong)}
+.tab[aria-selected="true"] .ic-clock,.tab[aria-selected="true"] .ic-down{color:#fff}
+.chip[aria-pressed="true"]{color:var(--blue);border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.search input:focus{border-color:var(--blue);outline:2px solid var(--blue);outline-offset:0}
+.sec-head h2{border-left:4px solid var(--blue-strong);padding-left:9px}
 </style>
 
 <header class="top">
   <div class="wrap top-in">
     <a class="brand" href="#topo" aria-label="Desmonta Ofertas, voltar ao início">
-      <svg class="gear" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M14 2h4l.7 3.4c1 .3 2 .7 2.9 1.2l2.9-1.9 2.8 2.8-1.9 2.9c.5.9.9 1.9 1.2 2.9L30 14v4l-3.4.7c-.3 1-.7 2-1.2 2.9l1.9 2.9-2.8 2.8-2.9-1.9c-.9.5-1.9.9-2.9 1.2L18 30h-4l-.7-3.4c-1-.3-2-.7-2.9-1.2l-2.9 1.9-2.8-2.8 1.9-2.9c-.5-.9-.9-1.9-1.2-2.9L2 18v-4l3.4-.7c.3-1 .7-2 1.2-2.9L4.7 7.5l2.8-2.8 2.9 1.9c.9-.5 1.9-.9 2.9-1.2zM16 11a5 5 0 1 0 0 10a5 5 0 1 0 0-10z"/></svg>
+      <svg class="turbo" width="52" height="32" viewBox="0 0 58 36" aria-hidden="true">
+<g class="vento" stroke="var(--blue)" stroke-width="1.8" stroke-linecap="round"><path d="M2 9h10"/><path d="M6 15h11"/><path d="M1 21h12"/></g>
+<g class="fogo f1"><path fill="var(--fire)" d="M27 27c-4-2.6-8-1-14 1.6 4 .2 3 1.6 .5 3.4 5 .2 9 .8 13.500-1.4z"/><path fill="var(--fire-core)" d="M27 28c-2.500-1.200-4.500-.4-8 .9 2.6.3 1.800 1.100 .4 2 3 0 5-.2 7.600-1.1z"/></g>
+<g class="fogo f2"><path fill="var(--fire)" d="M43 27c-3.500-2.400-6-1-10.500 1.4 3 .3 2.200 1.500 .4 3.200 4 .2 7 .6 10.100-1.200z"/><path fill="var(--fire-core)" d="M43 28c-2-1-3.500-.3-6 .9 2 .3 1.400 1 .3 1.800 2.200 0 4-.2 5.700-1z"/></g>
+<g class="carro">
+<g transform="rotate(-14 32 8)"><rect x="27" y="2" width="10" height="13" rx="2.200" fill="#FFCD28"/><circle cx="32" cy="5" r="1.100" fill="#051F54"/></g>
+<g transform="rotate(12 43 8)"><rect x="38" y="2" width="10" height="13" rx="2.200" fill="#5AD7FF"/><circle cx="43" cy="5" r="1.100" fill="#051F54"/></g>
+<path fill="none" stroke="var(--blue)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M17 7h5l6 18h22"/>
+<path fill="var(--blue)" stroke="var(--blue)" stroke-width="2" stroke-linejoin="round" d="M23.500 11H55l-4.500 10H27z"/>
+<path stroke="#fff" stroke-width="1.700" stroke-linecap="round" d="M33 13.500v5M39.500 13.500v5M46 13.500v5"/>
+</g>
+<g class="roda"><circle cx="30" cy="30" r="4.200" fill="#FFCD28"/><path stroke="#051F54" stroke-width="1.400" stroke-linecap="round" d="M30 27.500v5M27.500 30h5"/></g>
+<g class="roda"><circle cx="47" cy="30" r="4.200" fill="#FFCD28"/><path stroke="#051F54" stroke-width="1.400" stroke-linecap="round" d="M47 27.500v5M44.500 30h5"/></g>
+</svg>
       <span class="brand-name">DESMONTA <b>OFERTAS</b></span>
     </a>
     <div class="acts">
